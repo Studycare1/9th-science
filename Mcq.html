@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE Class 9 Science Quiz | Tissues, Atoms, Work Energy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0b2b3b 0%, #1d4a5e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .quiz-container {
+            max-width: 1100px;
+            width: 100%;
+            background: #f8fafc;
+            border-radius: 36px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6), inset 0 1px 3px rgba(255,255,255,0.5);
+            padding: 28px 32px;
+            transition: all 0.2s;
+        }
+        /* header + timer */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+            background: #ffffffd6;
+            padding: 12px 22px;
+            border-radius: 100px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 14px rgba(0,20,30,0.1);
+        }
+        .title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.3px;
+            color: #0a2e3f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .title span {
+            background: #1e5f7a;
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .timer-box {
+            background: #0b2b3b;
+            color: #d4f0ff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            box-shadow: inset 0 -2px 0 #3b8ba0, 0 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .timer-box i {
+            font-size: 1.1rem;
+        }
+        /* progress / score row */
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: #e3edf2;
+            padding: 12px 22px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+            font-weight: 600;
+            color: #0a2e3f;
+            box-shadow: inset 0 1px 6px rgba(0,0,0,0.05);
+        }
+        .score-tier {
+            background: #1d4a5e;
+            color: #f0f9ff;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        /* question area */
+        .question-card {
+            background: white;
+            border-radius: 28px;
+            padding: 30px 30px 20px 30px;
+            box-shadow: 0 12px 22px -10px rgba(0, 40, 60, 0.18);
+            margin-bottom: 22px;
+            border: 1px solid #d9e6ed;
+        }
+        .q-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b2b3b;
+            line-height: 1.45;
+            margin-bottom: 18px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .option {
+            background: #f2f8fc;
+            border-radius: 50px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.15s ease;
+            font-weight: 500;
+            color: #1d3b4b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border: 1.5px solid #cbdde8;
+        }
+        .option:hover {
+            background: #e1eff7;
+            border-color: #5093b0;
+        }
+        .option.selected {
+            background: #d4e9f5;
+            border-color: #1e6f8f;
+            box-shadow: 0 0 0 2px #b3d9ec;
+            font-weight: 600;
+        }
+        .option.correct-highlight {
+            background: #d4f0d4;
+            border-color: #2b8a3e;
+        }
+        .option.wrong-highlight {
+            background: #ffe0e0;
+            border-color: #c92a2a;
+        }
+        .option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1e6f8f;
+            cursor: pointer;
+        }
+        /* navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+        }
+        .btn {
+            background: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            transition: all 0.15s;
+            border: 1px solid #c2d6e2;
+            color: #0b2b3b;
+        }
+        .btn:hover:not(:disabled) {
+            background: #e2f0f8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px -6px rgba(0,60,80,0.3);
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-primary {
+            background: #1e6f8f;
+            border-color: #1e6f8f;
+            color: white;
+            box-shadow: 0 8px 16px -5px #0c4a61;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #135e7a;
+        }
+        .btn-submit {
+            background: #ff8c42;
+            border-color: #e06e2a;
+            color: #1e2c33;
+            font-weight: 800;
+        }
+        .btn-submit:hover:not(:disabled) {
+            background: #f5782e;
+        }
+        /* result panel */
+        .result-panel {
+            background: #e9f2f8;
+            border-radius: 30px;
+            padding: 22px 28px;
+            margin-top: 12px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            border: 2px solid #b8d2e2;
+        }
+        .result-panel.show {
+            display: flex;
+        }
+        .final-score {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a2e3f;
+            line-height: 1.2;
+        }
+        .final-tier {
+            background: #1d4a5e;
+            color: #f0f9ff;
+            padding: 10px 26px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+        .small-note {
+            color: #3f6070;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #4f6e7e;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        /* responsive */
+        @media (max-width: 700px) {
+            .quiz-container { padding: 18px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .q-text { font-size: 1.1rem; }
+            .header { flex-direction: column; align-items: stretch; }
+            .timer-box { justify-content: center; }
+            .btn { padding: 12px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <div class="title">
+            📚 Class 9 CBSE <span>Science</span>
+        </div>
+        <div class="timer-box">
+            ⏳ <span id="timerDisplay">40:00</span>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div>Question <span id="currentQDisplay">1</span>/60</div>
+        <div class="score-tier" id="tierDisplay">Tier: —</div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text" id="questionText">Loading question...</div>
+        <div class="options-grid" id="optionsContainer"></div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="btn" id="prevBtn" disabled>◀ Previous</button>
+        <button class="btn btn-primary" id="nextBtn">Next ▶</button>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+        <button class="btn btn-submit" id="submitBtn">✅ Submit Quiz</button>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+        <div class="final-score" id="finalScoreText">Score: 0/60</div>
+        <div class="final-tier" id="finalTierText">Tier: —</div>
+        <div class="small-note">⏱️ 40 min limit · 60 MCQs</div>
+    </div>
+    <div class="footer">Tissues • Atoms & Molecules • Work, Energy & Simple Machines</div>
+</div>
+
+<script>
+    // ---------- QUESTION BANK (60 MCQs) ----------
+    const questions = [
+        // TISSUES (20) 
+        { q: "Which tissue is responsible for the growth of plants in length?", options: ["Apical meristem", "Lateral meristem", "Intercalary meristem", "Permanent tissue"], correct: 0 },
+        { q: "Which of the following is a simple permanent tissue?", options: ["Parenchyma", "Phloem", "Xylem", "Cambium"], correct: 0 },
+        { q: "The dead component of xylem is:", options: ["Tracheid", "Sieve tube", "Companion cell", "Phloem parenchyma"], correct: 0 },
+        { q: "Which tissue provides flexibility to plants?", options: ["Collenchyma", "Sclerenchyma", "Parenchyma", "Epidermis"], correct: 0 },
+        { q: "Stomata are present in:", options: ["Epidermis", "Cortex", "Vascular bundle", "Pith"], correct: 0 },
+        { q: "Which animal tissue connects muscle to bone?", options: ["Tendon", "Ligament", "Cartilage", "Areolar"], correct: 0 },
+        { q: "Which tissue lines the mouth and is made of flat cells?", options: ["Squamous epithelium", "Cuboidal epithelium", "Columnar epithelium", "Ciliated epithelium"], correct: 0 },
+        { q: "The matrix of bone is made of:", options: ["Collagen", "Calcium and phosphorus", "Chitin", "Cellulose"], correct: 0 },
+        { q: "Which of these is a fluid connective tissue?", options: ["Blood", "Cartilage", "Bone", "Tendon"], correct: 0 },
+        { q: "Which muscle tissue is involuntary and striated?", options: ["Cardiac muscle", "Skeletal muscle", "Smooth muscle", "Voluntary muscle"], correct: 0 },
+        { q: "Phloem transports:", options: ["Food", "Water", "Minerals", "Oxygen"], correct: 0 },
+        { q: "Which tissue has dead cells with thick lignified walls?", options: ["Sclerenchyma", "Collenchyma", "Parenchyma", "Epidermis"], correct: 0 },
+        { q: "The basic packing tissue of plants is:", options: ["Parenchyma", "Sclerenchyma", "Xylem", "Phloem"], correct: 0 },
+        { q: "Which epithelium is found in kidney tubules?", options: ["Cuboidal epithelium", "Squamous epithelium", "Columnar epithelium", "Stratified squamous"], correct: 0 },
+        { q: "Which of the following is not a connective tissue?", options: ["Nervous tissue", "Blood", "Bone", "Cartilage"], correct: 0 },
+        { q: "Which cell type is present in nervous tissue?", options: ["Neuron", "Chondrocyte", "Osteocyte", "Myocyte"], correct: 0 },
+        { q: "Which tissue is found in the inner lining of the intestine?", options: ["Columnar epithelium", "Squamous epithelium", "Cuboidal epithelium", "Cardiac muscle"], correct: 0 },
+        { q: "Lateral meristem is responsible for:", options: ["Increase in girth", "Increase in length", "Formation of leaves", "Formation of flowers"], correct: 0 },
+        { q: "Which of the following is a complex permanent tissue?", options: ["Xylem", "Parenchyma", "Collenchyma", "Sclerenchyma"], correct: 0 },
+        { q: "The living component of phloem is:", options: ["Sieve tube", "Tracheid", "Vessel", "Xylem fibre"], correct: 0 },
+
+        // ATOMS AND MOLECULES (20)
+        { q: "What is the chemical formula of water?", options: ["H₂O", "HO₂", "H₂O₂", "OH"], correct: 0 },
+        { q: "The atomicity of oxygen molecule (O₂) is:", options: ["2", "1", "3", "4"], correct: 0 },
+        { q: "Which of the following is a polyatomic ion?", options: ["SO₄²⁻", "Na⁺", "Cl⁻", "Mg²⁺"], correct: 0 },
+        { q: "The number of atoms in one mole of a substance is:", options: ["6.022 × 10²³", "6.022 × 10²²", "3.011 × 10²³", "1.204 × 10²⁴"], correct: 0 },
+        { q: "The molar mass of CO₂ is:", options: ["44 g/mol", "28 g/mol", "32 g/mol", "12 g/mol"], correct: 0 },
+        { q: "Which law states that mass is neither created nor destroyed?", options: ["Law of conservation of mass", "Law of constant proportions", "Avogadro's law", "Dalton's law"], correct: 0 },
+        { q: "The chemical formula of common salt is:", options: ["NaCl", "KCl", "NaOH", "HCl"], correct: 0 },
+        { q: "The atomic number of carbon is:", options: ["6", "12", "8", "14"], correct: 0 },
+        { q: "Which of the following is a monoatomic molecule?", options: ["Helium", "Oxygen", "Nitrogen", "Chlorine"], correct: 0 },
+        { q: "The valency of magnesium is:", options: ["2", "1", "3", "4"], correct: 0 },
+        { q: "The formula of ammonium sulphate is:", options: ["(NH₄)₂SO₄", "NH₄SO₄", "NH₄(SO₄)₂", "(NH₄)₂S"], correct: 0 },
+        { q: "One mole of any gas at STP occupies:", options: ["22.4 L", "11.2 L", "44.8 L", "2.24 L"], correct: 0 },
+        { q: "The number of molecules in 18 g of water is:", options: ["6.022 × 10²³", "3.011 × 10²³", "1.204 × 10²⁴", "6.022 × 10²²"], correct: 0 },
+        { q: "Which of the following is not a noble gas?", options: ["Nitrogen", "Helium", "Neon", "Argon"], correct: 0 },
+        { q: "The symbol of sodium is:", options: ["Na", "S", "So", "Nd"], correct: 0 },
+        { q: "The molecular formula of glucose is:", options: ["C₆H₁₂O₆", "C₆H₆O₆", "C₁₂H₂₂O₁₁", "CH₂O"], correct: 0 },
+        { q: "The atomicity of phosphorus (P₄) is:", options: ["4", "2", "1", "3"], correct: 0 },
+        { q: "Which of these is a divalent ion?", options: ["Ca²⁺", "Na⁺", "Al³⁺", "K⁺"], correct: 0 },
+        { q: "The mass of 1 mole of nitrogen gas (N₂) is:", options: ["28 g", "14 g", "32 g", "44 g"], correct: 0 },
+        { q: "The chemical formula of quicklime is:", options: ["CaO", "CaCO₃", "Ca(OH)₂", "CaSO₄"], correct: 0 },
+
+        // WORK, ENERGY & SIMPLE MACHINES (20)
+        { q: "The SI unit of work is:", options: ["Joule", "Newton", "Watt", "Pascal"], correct: 0 },
+        { q: "Work done is zero when the angle between force and displacement is:", options: ["90°", "0°", "45°", "180°"], correct: 0 },
+        { q: "The energy possessed by a moving body is called:", options: ["Kinetic energy", "Potential energy", "Mechanical energy", "Heat energy"], correct: 0 },
+        { q: "The formula for kinetic energy is:", options: ["½ mv²", "mgh", "mv", "½ mv"], correct: 0 },
+        { q: "Which of the following is a simple machine?", options: ["Lever", "Car", "Computer", "Fan"], correct: 0 },
+        { q: "The mechanical advantage of a lever is equal to:", options: ["Load / Effort", "Effort / Load", "Load × Effort", "Load – Effort"], correct: 0 },
+        { q: "The law of conservation of energy states that energy:", options: ["Can neither be created nor destroyed", "Can be created", "Can be destroyed", "Always increases"], correct: 0 },
+        { q: "The unit of power is:", options: ["Watt", "Joule", "Newton", "Pascal"], correct: 0 },
+        { q: "A pulley is an example of:", options: ["Simple machine", "Complex machine", "Compound machine", "Electronic device"], correct: 0 },
+        { q: "The potential energy of an object of mass m at height h is:", options: ["mgh", "½ mv²", "mv", "ma"], correct: 0 },
+        { q: "1 kilowatt-hour (kWh) is equal to:", options: ["3.6 × 10⁶ J", "1000 J", "3600 J", "1 J"], correct: 0 },
+        { q: "In a lever, the fixed point is called:", options: ["Fulcrum", "Effort", "Load", "Axis"], correct: 0 },
+        { q: "Which simple machine is used to lift water from a well?", options: ["Pulley", "Lever", "Inclined plane", "Wedge"], correct: 0 },
+        { q: "The work done by a force is equal to:", options: ["Force × displacement", "Force / displacement", "Force × time", "Force × velocity"], correct: 0 },
+        { q: "A body of mass 2 kg is moving with velocity 3 m/s. Its kinetic energy is:", options: ["9 J", "6 J", "18 J", "12 J"], correct: 0 },
+        { q: "Which of the following is not a simple machine?", options: ["Bicycle", "Lever", "Pulley", "Inclined plane"], correct: 0 },
+        { q: "The efficiency of a machine is:", options: ["Output work / Input work × 100", "Input work / Output work × 100", "Load / Effort", "Effort / Load"], correct: 0 },
+        { q: "When a body falls freely, its potential energy is converted into:", options: ["Kinetic energy", "Heat energy", "Sound energy", "Chemical energy"], correct: 0 },
+        { q: "A machine with mechanical advantage greater than 1:", options: ["Multiplies force", "Reduces force", "Does not change force", "Increases friction"], correct: 0 },
+        { q: "The energy stored in a stretched rubber band is:", options: ["Potential energy", "Kinetic energy", "Thermal energy", "Electrical energy"], correct: 0 }
+    ];
+
+    // ---------- STATE ----------
+    let currentIndex = 0;
+    let selectedAnswers = new Array(60).fill(null); // stores selected option index (0-3)
+    let quizSubmitted = false;
+    let timeLeft = 40 * 60; // seconds
+    let timerInterval = null;
+
+    // DOM elements
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const currentQDisplay = document.getElementById('currentQDisplay');
+    const tierDisplay = document.getElementById('tierDisplay');
+    const resultPanel = document.getElementById('resultPanel');
+    const finalScoreText = document.getElementById('finalScoreText');
+    const finalTierText = document.getElementById('finalTierText');
+
+    // ---------- HELPER FUNCTIONS ----------
+    function getTier(score) {
+        if (score >= 55) return '🏆 Platinum';
+        if (score >= 45) return '🥇 Gold';
+        if (score >= 35) return '🥈 Silver';
+        if (score >= 25) return '🥉 Bronze';
+        return '🌱 Beginner';
+    }
+
+    function computeScore() {
+        let correct = 0;
+        for (let i = 0; i < 60; i++) {
+            if (selectedAnswers[i] !== null && selectedAnswers[i] === questions[i].correct) {
+                correct++;
+            }
+        }
+        return correct;
+    }
+
+    function updateTierDisplay() {
+        if (quizSubmitted) return; // final tier shown elsewhere
+        const score = computeScore();
+        const tier = getTier(score);
+        tierDisplay.textContent = `Tier: ${tier}`;
+    }
+
+    // ---------- RENDER QUESTION ----------
+    function renderQuestion(index) {
+        if (quizSubmitted) return;
+        const q = questions[index];
+        questionText.textContent = `${index + 1}. ${q.q}`;
+        currentQDisplay.textContent = index + 1;
+
+        // Build options
+        let html = '';
+        q.options.forEach((opt, optIdx) => {
+            const isSelected = (selectedAnswers[index] === optIdx);
+            html += `
+                <label class="option ${isSelected ? 'selected' : ''}" data-opt-index="${optIdx}">
+                    <input type="radio" name="question-radio" value="${optIdx}" ${isSelected ? 'checked' : ''}>
+                    <span>${opt}</span>
+                </label>
+            `;
+        });
+        optionsContainer.innerHTML = html;
+
+        // Attach event listeners to radio options
+        document.querySelectorAll('.option').forEach(label => {
+            label.addEventListener('click', (e) => {
+                if (quizSubmitted) return;
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    const optIndex = parseInt(label.dataset.optIndex);
+                    selectOption(index, optIndex);
+                }
+            });
+        });
+
+        // Also listen for direct radio change (for safety)
+        document.querySelectorAll('input[name="question-radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (quizSubmitted) return;
+                const val = parseInt(e.target.value);
+                selectOption(index, val);
+            });
+        });
+
+        // Update navigation buttons
+        prevBtn.disabled = (index === 0);
+        nextBtn.disabled = (index === 59);
+    }
+
+    function selectOption(qIndex, optIndex) {
+        if (quizSubmitted) return;
+        selectedAnswers[qIndex] = optIndex;
+        // update visual highlight
+        document.querySelectorAll('.option').forEach(label => {
+            label.classList.remove('selected');
+        });
+        const selectedLabel = document.querySelector(`.option[data-opt-index="${optIndex}"]`);
+        if (selectedLabel) selectedLabel.classList.add('selected');
+
+        // update tier preview
+        updateTierDisplay();
+    }
+
+    // ---------- NAVIGATION ----------
+    function goToPrev() {
+        if (currentIndex > 0 && !quizSubmitted) {
+            currentIndex--;
+            renderQuestion(currentIndex);
+        }
+    }
+
+    function goToNext() {
+        if (currentIndex < 59 && !quizSubmitted) {
+            currentIndex++;
+            renderQuestion(currentIndex);
+        }
+    }
+
+    // ---------- TIMER ----------
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (quizSubmitted) {
+                clearInterval(timerInterval);
+                return;
+            }
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timeLeft = 0;
+                updateTimerDisplay();
+                // Auto-submit when time runs out
+                if (!quizSubmitted) {
+                    submitQuiz(true); // auto
+                }
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    // ---------- SUBMIT ----------
+    function submitQuiz(auto = false) {
+        if (quizSubmitted) return;
+        quizSubmitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+
+        // Disable all inputs and buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = true);
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        submitBtn.disabled = true;
+
+        // Show result panel
+        const score = computeScore();
+        const tier = getTier(score);
+
+        finalScoreText.textContent = `Score: ${score}/60`;
+        finalTierText.textContent = `Tier: ${tier}`;
+        resultPanel.classList.add('show');
+
+        // Update tier display in stats too
+        tierDisplay.textContent = `Tier: ${tier}`;
+
+        // Optional: show correct/incorrect highlights on current page? not necessary but can
+        // Highlight current question options
+        const currentQ = questions[currentIndex];
+        const selected = selectedAnswers[currentIndex];
+        document.querySelectorAll('.option').forEach(label => {
+            const optIdx = parseInt(label.dataset.optIndex);
+            if (optIdx === currentQ.correct) {
+                label.classList.add('correct-highlight');
+            } else if (selected !== null && optIdx === selected && optIdx !== currentQ.correct) {
+                label.classList.add('wrong-highlight');
+            }
+        });
+
+        // If auto submitted due to timeout, alert
+        if (auto) {
+            alert("⏰ Time is up! Quiz submitted automatically.");
+        }
+    }
+
+    // ---------- INITIALIZE ----------
+    function init() {
+        // Reset state
+        currentIndex = 0;
+        selectedAnswers = new Array(60).fill(null);
+        quizSubmitted = false;
+        timeLeft = 40 * 60;
+
+        // Clear any existing timer
+        if (timerInterval) clearInterval(timerInterval);
+
+        // Render first question
+        renderQuestion(0);
+        updateTimerDisplay();
+        tierDisplay.textContent = `Tier: ${getTier(0)}`;
+
+        // Hide result panel
+        resultPanel.classList.remove('show');
+
+        // Enable/disable buttons appropriately
+        prevBtn.disabled = true;
+        nextBtn.disabled = false;
+        submitBtn.disabled = false;
+
+        // Re-enable radio buttons (in case they were disabled previously)
+        document.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = false);
+
+        // Start timer
+        startTimer();
+    }
+
+    // ---------- EVENT LISTENERS ----------
+    prevBtn.addEventListener('click', goToPrev);
+    nextBtn.addEventListener('click', goToNext);
+    submitBtn.addEventListener('click', () => submitQuiz(false));
+
+    // Start everything when page loads
+    window.addEventListener('load', init);
+
+    // keyboard shortcuts (optional)
+    window.addEventListener('keydown', (e) => {
+        if (quizSubmitted) return;
+        if (e.key === 'ArrowLeft') {
+            goToPrev();
+        } else if (e.key === 'ArrowRight') {
+            goToNext();
+        }
+    });
+
+    // Prevent accidental form submit on enter
+    window.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+            e.preventDefault();
+        }
+    });
+
+    // Re-init if needed (for safety)
+    // But only once on load
+</script>
+</body>
+</html>
