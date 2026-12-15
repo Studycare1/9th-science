@@ -545,4 +545,27 @@
         updateTimerDisplay();
         tierDisplay.textContent = `Tier: ${getTier(0)}`;
         resultPanel.classList.remove('show');
-        prevBtn
+        prevBtn.disabled = true;
+        nextBtn.disabled = false;
+        submitBtn.disabled = false;
+        document.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = false);
+        startTimer();
+    }
+
+    prevBtn.addEventListener('click', goToPrev);
+    nextBtn.addEventListener('click', goToNext);
+    submitBtn.addEventListener('click', () => submitQuiz(false));
+    window.addEventListener('load', init);
+
+    window.addEventListener('keydown', (e) => {
+        if (quizSubmitted) return;
+        if (e.key === 'ArrowLeft') goToPrev();
+        else if (e.key === 'ArrowRight') goToNext();
+    });
+
+    window.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter' && e.target.tagName === 'INPUT') e.preventDefault();
+    });
+</script>
+</body>
+</html>
