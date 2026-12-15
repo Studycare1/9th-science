@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBSE Class 9 Science Quiz (HARD) | Tissues, Atoms, Work Energy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0b2b3b 0%, #1d4a5e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .quiz-container {
+            max-width: 1100px;
+            width: 100%;
+            background: #f8fafc;
+            border-radius: 36px;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.6), inset 0 1px 3px rgba(255,255,255,0.5);
+            padding: 28px 32px;
+            transition: all 0.2s;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+            background: #ffffffd6;
+            padding: 12px 22px;
+            border-radius: 100px;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 14px rgba(0,20,30,0.1);
+        }
+        .title {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.3px;
+            color: #0a2e3f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .title span {
+            background: #1e5f7a;
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-weight: 500;
+        }
+        .title .hard-badge {
+            background: #c92a2a;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .timer-box {
+            background: #0b2b3b;
+            color: #d4f0ff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            box-shadow: inset 0 -2px 0 #3b8ba0, 0 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            background: #e3edf2;
+            padding: 12px 22px;
+            border-radius: 40px;
+            margin-bottom: 28px;
+            font-weight: 600;
+            color: #0a2e3f;
+            box-shadow: inset 0 1px 6px rgba(0,0,0,0.05);
+        }
+        .score-tier {
+            background: #1d4a5e;
+            color: #f0f9ff;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+        .question-card {
+            background: white;
+            border-radius: 28px;
+            padding: 30px 30px 20px 30px;
+            box-shadow: 0 12px 22px -10px rgba(0, 40, 60, 0.18);
+            margin-bottom: 22px;
+            border: 1px solid #d9e6ed;
+        }
+        .q-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0b2b3b;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-top: 10px;
+        }
+        .option {
+            background: #f2f8fc;
+            border-radius: 50px;
+            padding: 14px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-weight: 500;
+            color: #1d3b4b;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            border: 1.5px solid #cbdde8;
+        }
+        .option:hover {
+            background: #e1eff7;
+            border-color: #5093b0;
+        }
+        .option.selected {
+            background: #d4e9f5;
+            border-color: #1e6f8f;
+            box-shadow: 0 0 0 2px #b3d9ec;
+            font-weight: 600;
+        }
+        .option.correct-highlight {
+            background: #d4f0d4;
+            border-color: #2b8a3e;
+        }
+        .option.wrong-highlight {
+            background: #ffe0e0;
+            border-color: #c92a2a;
+        }
+        .option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #1e6f8f;
+            cursor: pointer;
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+            margin-bottom: 18px;
+        }
+        .btn {
+            background: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+            transition: all 0.15s;
+            border: 1px solid #c2d6e2;
+            color: #0b2b3b;
+        }
+        .btn:hover:not(:disabled) {
+            background: #e2f0f8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 18px -6px rgba(0,60,80,0.3);
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .btn-primary {
+            background: #1e6f8f;
+            border-color: #1e6f8f;
+            color: white;
+            box-shadow: 0 8px 16px -5px #0c4a61;
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #135e7a;
+        }
+        .btn-submit {
+            background: #ff8c42;
+            border-color: #e06e2a;
+            color: #1e2c33;
+            font-weight: 800;
+        }
+        .btn-submit:hover:not(:disabled) {
+            background: #f5782e;
+        }
+        .result-panel {
+            background: #e9f2f8;
+            border-radius: 30px;
+            padding: 22px 28px;
+            margin-top: 12px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            border: 2px solid #b8d2e2;
+        }
+        .result-panel.show {
+            display: flex;
+        }
+        .final-score {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #0a2e3f;
+            line-height: 1.2;
+        }
+        .final-tier {
+            background: #1d4a5e;
+            color: #f0f9ff;
+            padding: 10px 26px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+        .small-note {
+            color: #3f6070;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #4f6e7e;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        @media (max-width: 700px) {
+            .quiz-container { padding: 18px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .q-text { font-size: 1.05rem; }
+            .header { flex-direction: column; align-items: stretch; }
+            .timer-box { justify-content: center; }
+            .btn { padding: 12px 18px; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="header">
+        <div class="title">
+            📚 Class 9 CBSE <span>Science</span> <span class="hard-badge">HARD</span>
+        </div>
+        <div class="timer-box">
+            ⏳ <span id="timerDisplay">40:00</span>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div>Question <span id="currentQDisplay">1</span>/60</div>
+        <div class="score-tier" id="tierDisplay">Tier: —</div>
+    </div>
+
+    <div class="question-card">
+        <div class="q-text" id="questionText">Loading question...</div>
+        <div class="options-grid" id="optionsContainer"></div>
+    </div>
+
+    <div class="nav-buttons">
+        <button class="btn" id="prevBtn" disabled>◀ Previous</button>
+        <button class="btn btn-primary" id="nextBtn">Next ▶</button>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end;">
+        <button class="btn btn-submit" id="submitBtn">✅ Submit Quiz</button>
+    </div>
+
+    <div class="result-panel" id="resultPanel">
+        <div class="final-score" id="finalScoreText">Score: 0/60</div>
+        <div class="final-tier" id="finalTierText">Tier: —</div>
+        <div class="small-note">⏱️ 40 min limit · 60 hard MCQs</div>
+    </div>
+    <div class="footer">Tissues • Atoms & Molecules • Work, Energy & Simple Machines</div>
+</div>
+
+<script>
+    // ---------- HARD QUESTION BANK (60 MCQs) ----------
+    const questions = [
+        // ================= TISSUES (20 HARD) =================
+        { q: "A plant tissue shows cells with unevenly thickened walls due to pectin deposition at corners. It provides flexibility. Identify the tissue and the type of thickening.", options: ["Collenchyma, angular thickening", "Sclerenchyma, uniform lignification", "Parenchyma, suberin deposition", "Xylem, annular thickening"], correct: 0 },
+        { q: "Which statement correctly distinguishes meristematic from permanent tissue?", options: ["Meristematic cells are small, thin-walled, with dense cytoplasm and prominent nuclei", "Meristematic cells are large with thick lignified walls and small nuclei", "Permanent cells divide continuously and lack vacuoles", "Meristematic cells have large central vacuoles and intercellular spaces"], correct: 0 },
+        { q: "Assertion (A): Xylem is called a complex permanent tissue. Reason (R): Xylem consists of more than one type of cells that work together as a unit. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "A student observes a tissue under microscope: cells are dead, elongated, tapering at ends, and have pits. The tissue is most likely:", options: ["Tracheids of xylem", "Sieve tubes of phloem", "Companion cells", "Collenchyma"], correct: 0 },
+        { q: "In a dicot stem, the vascular bundles are arranged in a ring and are conjoint, collateral, and open. The 'open' nature is due to presence of:", options: ["Cambium between xylem and phloem", "Sclerenchyma cap", "Phloem parenchyma", "Xylem vessels"], correct: 0 },
+        { q: "Which of the following is NOT a function of the epidermis in plants?", options: ["Photosynthesis", "Protection against water loss", "Gas exchange via stomata", "Absorption of water in roots"], correct: 0 },
+        { q: "A tissue has cells with intercellular spaces, thin primary walls, and is living. It stores food and provides turgidity. It is:", options: ["Parenchyma", "Collenchyma", "Sclerenchyma", "Epidermis"], correct: 0 },
+        { q: "Assertion (A): Cardiac muscle is involuntary and striated. Reason (R): It is found in the heart and has intercalated discs for synchronized contraction. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "Which animal tissue is characterized by a fluid matrix called plasma and has RBCs, WBCs, and platelets?", options: ["Blood", "Areolar tissue", "Adipose tissue", "Cartilage"], correct: 0 },
+        { q: "A student cuts a piece of bone and observes a hard matrix with canals called Haversian canals. These canals contain:", options: ["Blood vessels and nerves", "Only lymph", "Only osteocytes", "Only collagen fibres"], correct: 0 },
+        { q: "Which of the following correctly matches the epithelial tissue with its location?", options: ["Cuboidal epithelium – kidney tubules", "Squamous epithelium – trachea", "Columnar epithelium – skin", "Ciliated epithelium – alveoli"], correct: 0 },
+        { q: "Assertion (A): Sclerenchyma cells are dead and provide mechanical strength. Reason (R): They have thick lignified walls and no protoplasm at maturity. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "A tissue in the human body connects muscle to bone and is made of dense collagen fibres. It is:", options: ["Tendon", "Ligament", "Cartilage", "Areolar tissue"], correct: 0 },
+        { q: "Which of the following is true about the matrix of cartilage?", options: ["It is firm and flexible due to chondroitin sulphate and collagen", "It is hard and calcified like bone", "It is fluid like plasma", "It is made of cellulose"], correct: 0 },
+        { q: "The phloem tissue in plants consists of sieve tubes, companion cells, phloem fibres, and phloem parenchyma. Which component is living?", options: ["Sieve tubes and companion cells", "Phloem fibres only", "Xylem vessels", "Tracheids"], correct: 0 },
+        { q: "In a monocot stem, vascular bundles are scattered and closed. 'Closed' means:", options: ["Cambium is absent", "Cambium is present", "Xylem is absent", "Phloem is absent"], correct: 0 },
+        { q: "Which of the following is an example of a glandular epithelium?", options: ["Goblet cells of intestine", "Squamous cells of skin", "Cuboidal cells of kidney tubules", "Ciliated cells of fallopian tube"], correct: 0 },
+        { q: "A student observes a slide of areolar tissue. Which of the following would NOT be seen?", options: ["Chondrocytes in lacunae", "Fibroblasts", "Collagen fibres", "Mast cells"], correct: 0 },
+        { q: "Which of the following tissues is responsible for the secondary growth in woody plants?", options: ["Vascular cambium and cork cambium", "Apical meristem", "Intercalary meristem", "Parenchyma"], correct: 0 },
+        { q: "Assertion (A): Smooth muscle is non-striated and involuntary. Reason (R): It is found in the walls of blood vessels and intestine. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+
+        // ================= ATOMS AND MOLECULES (20 HARD) =================
+        { q: "What is the mass percentage of oxygen in water (H₂O)? (H=1, O=16)", options: ["88.89%", "11.11%", "50%", "66.67%"], correct: 0 },
+        { q: "The formula of a compound is X₂Y₃. If the atomic mass of X is 20 and Y is 30, the molar mass of the compound is:", options: ["130 g/mol", "100 g/mol", "90 g/mol", "150 g/mol"], correct: 0 },
+        { q: "Assertion (A): One mole of any gas occupies 22.4 L at STP. Reason (R): Avogadro's law states equal volumes of gases at same T and P contain equal molecules. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "How many molecules are present in 4.4 g of CO₂? (C=12, O=16)", options: ["6.022 × 10²²", "6.022 × 10²³", "3.011 × 10²²", "1.204 × 10²³"], correct: 0 },
+        { q: "The chemical formula of a compound is Mg(OH)₂. The number of atoms in one formula unit is:", options: ["5", "4", "3", "6"], correct: 0 },
+        { q: "Which of the following contains the maximum number of atoms?", options: ["1 mole of H₂O", "1 mole of CO₂", "1 mole of O₂", "1 mole of He"], correct: 0 },
+        { q: "The atomic number of an element is 11 and mass number is 23. The number of neutrons is:", options: ["12", "11", "23", "34"], correct: 0 },
+        { q: "Assertion (A): The law of constant proportions is also called Proust's law. Reason (R): A pure compound always contains the same elements in the same proportion by mass. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "The molecular mass of a gas is 44. The volume occupied by 11 g of this gas at STP is:", options: ["5.6 L", "11.2 L", "22.4 L", "44.8 L"], correct: 0 },
+        { q: "Which of the following is the correct chemical formula of calcium phosphate?", options: ["Ca₃(PO₄)₂", "Ca(PO₄)₂", "Ca₂(PO₄)₃", "Ca₃PO₄"], correct: 0 },
+        { q: "The number of moles present in 9 g of water is:", options: ["0.5 mol", "1 mol", "2 mol", "0.25 mol"], correct: 0 },
+        { q: "Assertion (A): The valency of an element is the combining capacity of its atom. Reason (R): Valency of oxygen is 2 and that of hydrogen is 1. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "The formula of a compound formed between X (valency 3) and Y (valency 2) is:", options: ["X₂Y₃", "XY", "X₃Y₂", "X₂Y"], correct: 0 },
+        { q: "How many grams of oxygen are required to completely react with 2 g of hydrogen to form water? (H=1, O=16)", options: ["16 g", "8 g", "32 g", "4 g"], correct: 0 },
+        { q: "Which of the following statements about mole is INCORRECT?", options: ["One mole of a gas occupies 22.4 L at all temperatures and pressures", "One mole contains 6.022 × 10²³ particles", "One mole of water weighs 18 g", "One mole of any substance contains Avogadro number of entities"], correct: 0 },
+        { q: "The chemical formula of washing soda is Na₂CO₃·10H₂O. The number of water molecules of crystallization is:", options: ["10", "2", "5", "1"], correct: 0 },
+        { q: "The ratio of masses of carbon and oxygen in CO₂ is:", options: ["3:8", "1:2", "3:4", "2:3"], correct: 0 },
+        { q: "Assertion (A): Isotopes have same atomic number but different mass numbers. Reason (R): Isotopes have different number of neutrons. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "The number of ions present in 1 mole of NaCl is:", options: ["2 × 6.022 × 10²³", "6.022 × 10²³", "3.011 × 10²³", "1.204 × 10²⁴"], correct: 0 },
+        { q: "A compound contains 40% carbon, 6.7% hydrogen, and 53.3% oxygen by mass. Its empirical formula is:", options: ["CH₂O", "C₂H₄O", "CHO", "C₂H₆O"], correct: 0 },
+
+        // ================= WORK, ENERGY & SIMPLE MACHINES (20 HARD) =================
+        { q: "A force of 10 N acts on a body and displaces it by 5 m at an angle of 60° to the force. The work done is:", options: ["25 J", "50 J", "43.3 J", "0 J"], correct: 0 },
+        { q: "A body of mass 2 kg is dropped from a height of 10 m. Its kinetic energy just before hitting the ground is: (g=10 m/s²)", options: ["200 J", "100 J", "20 J", "400 J"], correct: 0 },
+        { q: "Assertion (A): A coolie carrying a load on his head does no work against gravity while moving on a horizontal platform. Reason (R): The displacement is perpendicular to the force of gravity. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "A machine has an efficiency of 80%. If the input work is 500 J, the output work is:", options: ["400 J", "500 J", "625 J", "100 J"], correct: 0 },
+        { q: "In a lever, the load arm is 20 cm and effort arm is 80 cm. The mechanical advantage is:", options: ["4", "0.25", "60", "100"], correct: 0 },
+        { q: "A pump lifts 100 kg of water to a height of 10 m in 20 s. The power of the pump is: (g=10 m/s²)", options: ["500 W", "1000 W", "200 W", "50 W"], correct: 0 },
+        { q: "The kinetic energy of a body is increased by 300%. The percentage increase in its momentum is:", options: ["100%", "300%", "150%", "200%"], correct: 0 },
+        { q: "Assertion (A): The mechanical advantage of a single fixed pulley is 1. Reason (R): A single fixed pulley changes the direction of effort but does not multiply force. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "A body of mass 5 kg is moving with a velocity of 4 m/s. A force is applied to stop it in 2 s. The work done by the force is:", options: ["-40 J", "40 J", "-20 J", "20 J"], correct: 0 },
+        { q: "An inclined plane of length 5 m is used to lift a load of 100 N to a height of 1 m. The effort required (assuming no friction) is:", options: ["20 N", "100 N", "500 N", "5 N"], correct: 0 },
+        { q: "The energy possessed by a body due to its position is called potential energy. Which of the following is NOT an example of potential energy?", options: ["A moving car", "Water stored in a dam", "A stretched spring", "A stone at the top of a cliff"], correct: 0 },
+        { q: "Assertion (A): Power is the rate of doing work. Reason (R): 1 watt = 1 joule per second. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "A wheelbarrow is an example of which class of lever?", options: ["Class II lever", "Class I lever", "Class III lever", "Pulley"], correct: 0 },
+        { q: "The work done in lifting a body of mass 10 kg to a height of 5 m is: (g=9.8 m/s²)", options: ["490 J", "50 J", "98 J", "4900 J"], correct: 0 },
+        { q: "A machine has a velocity ratio of 5 and efficiency of 80%. The mechanical advantage is:", options: ["4", "5", "6.25", "0.8"], correct: 0 },
+        { q: "Assertion (A): Energy can be converted from one form to another. Reason (R): The total energy before and after conversion remains constant. Choose the correct option.", options: ["Both A and R are true and R is the correct explanation of A", "Both A and R are true but R is not the correct explanation of A", "A is true but R is false", "A is false but R is true"], correct: 0 },
+        { q: "A body of mass 1 kg is thrown upwards with a velocity of 20 m/s. The maximum height reached is: (g=10 m/s²)", options: ["20 m", "10 m", "40 m", "5 m"], correct: 0 },
+        { q: "Which of the following is a Class III lever?", options: ["Human forearm", "Scissors", "See-saw", "Wheelbarrow"], correct: 0 },
+        { q: "The power of a machine is 2 kW. The work done by it in 5 minutes is:", options: ["600 kJ", "10 kJ", "100 kJ", "600 J"], correct: 0 },
+        { q: "A block of mass 2 kg slides down a frictionless inclined plane of height 5 m. Its speed at the bottom is: (g=10 m/s²)", options: ["10 m/s", "5 m/s", "20 m/s", "2 m/s"], correct: 0 }
+    ];
+
+    // ---------- STATE ----------
+    let currentIndex = 0;
+    let selectedAnswers = new Array(60).fill(null);
+    let quizSubmitted = false;
+    let timeLeft = 40 * 60;
+    let timerInterval = null;
+
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const currentQDisplay = document.getElementById('currentQDisplay');
+    const tierDisplay = document.getElementById('tierDisplay');
+    const resultPanel = document.getElementById('resultPanel');
+    const finalScoreText = document.getElementById('finalScoreText');
+    const finalTierText = document.getElementById('finalTierText');
+
+    function getTier(score) {
+        if (score >= 55) return '🏆 Platinum';
+        if (score >= 45) return '🥇 Gold';
+        if (score >= 35) return '🥈 Silver';
+        if (score >= 25) return '🥉 Bronze';
+        return '🌱 Beginner';
+    }
+
+    function computeScore() {
+        let correct = 0;
+        for (let i = 0; i < 60; i++) {
+            if (selectedAnswers[i] !== null && selectedAnswers[i] === questions[i].correct) {
+                correct++;
+            }
+        }
+        return correct;
+    }
+
+    function updateTierDisplay() {
+        if (quizSubmitted) return;
+        const score = computeScore();
+        tierDisplay.textContent = `Tier: ${getTier(score)}`;
+    }
+
+    function renderQuestion(index) {
+        if (quizSubmitted) return;
+        const q = questions[index];
+        questionText.textContent = `${index + 1}. ${q.q}`;
+        currentQDisplay.textContent = index + 1;
+
+        let html = '';
+        q.options.forEach((opt, optIdx) => {
+            const isSelected = (selectedAnswers[index] === optIdx);
+            html += `
+                <label class="option ${isSelected ? 'selected' : ''}" data-opt-index="${optIdx}">
+                    <input type="radio" name="question-radio" value="${optIdx}" ${isSelected ? 'checked' : ''}>
+                    <span>${opt}</span>
+                </label>
+            `;
+        });
+        optionsContainer.innerHTML = html;
+
+        document.querySelectorAll('.option').forEach(label => {
+            label.addEventListener('click', (e) => {
+                if (quizSubmitted) return;
+                const radio = label.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+                    const optIndex = parseInt(label.dataset.optIndex);
+                    selectOption(index, optIndex);
+                }
+            });
+        });
+
+        document.querySelectorAll('input[name="question-radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (quizSubmitted) return;
+                selectOption(index, parseInt(e.target.value));
+            });
+        });
+
+        prevBtn.disabled = (index === 0);
+        nextBtn.disabled = (index === 59);
+    }
+
+    function selectOption(qIndex, optIndex) {
+        if (quizSubmitted) return;
+        selectedAnswers[qIndex] = optIndex;
+        document.querySelectorAll('.option').forEach(label => label.classList.remove('selected'));
+        const selectedLabel = document.querySelector(`.option[data-opt-index="${optIndex}"]`);
+        if (selectedLabel) selectedLabel.classList.add('selected');
+        updateTierDisplay();
+    }
+
+    function goToPrev() {
+        if (currentIndex > 0 && !quizSubmitted) {
+            currentIndex--;
+            renderQuestion(currentIndex);
+        }
+    }
+
+    function goToNext() {
+        if (currentIndex < 59 && !quizSubmitted) {
+            currentIndex++;
+            renderQuestion(currentIndex);
+        }
+    }
+
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            if (quizSubmitted) {
+                clearInterval(timerInterval);
+                return;
+            }
+            timeLeft--;
+            updateTimerDisplay();
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                timeLeft = 0;
+                updateTimerDisplay();
+                if (!quizSubmitted) submitQuiz(true);
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const mins = Math.floor(timeLeft / 60);
+        const secs = timeLeft % 60;
+        timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+    }
+
+    function submitQuiz(auto = false) {
+        if (quizSubmitted) return;
+        quizSubmitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+
+        document.querySelectorAll('input[type="radio"]').forEach(radio => radio.disabled = true);
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        submitBtn.disabled = true;
+
+        const score = computeScore();
+        const tier = getTier(score);
+
+        finalScoreText.textContent = `Score: ${score}/60`;
+        finalTierText.textContent = `Tier: ${tier}`;
+        resultPanel.classList.add('show');
+        tierDisplay.textContent = `Tier: ${tier}`;
+
+        const currentQ = questions[currentIndex];
+        const selected = selectedAnswers[currentIndex];
+        document.querySelectorAll('.option').forEach(label => {
+            const optIdx = parseInt(label.dataset.optIndex);
+            if (optIdx === currentQ.correct) {
+                label.classList.add('correct-highlight');
+            } else if (selected !== null && optIdx === selected && optIdx !== currentQ.correct) {
+                label.classList.add('wrong-highlight');
+            }
+        });
+
+        if (auto) alert("⏰ Time is up! Quiz submitted automatically.");
+    }
+
+    function init() {
+        currentIndex = 0;
+        selectedAnswers = new Array(60).fill(null);
+        quizSubmitted = false;
+        timeLeft = 40 * 60;
+        if (timerInterval) clearInterval(timerInterval);
+
+        renderQuestion(0);
+        updateTimerDisplay();
+        tierDisplay.textContent = `Tier: ${getTier(0)}`;
+        resultPanel.classList.remove('show');
+        prevBtn
