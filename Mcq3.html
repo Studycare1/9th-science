@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBSE Class 9 Science Quiz (HARD 80) — All on One Page</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif;}
+body{background:linear-gradient(145deg,#0b2b3b 0%,#1d4a5e 100%);min-height:100vh;padding:16px;}
+.quiz-container{max-width:1200px;margin:0 auto;background:#f8fafc;border-radius:32px;box-shadow:0 25px 40px -12px rgba(0,0,0,.6);padding:24px 28px 32px;}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#ffffffd6;padding:12px 22px;border-radius:100px;margin-bottom:18px;}
+.title{font-weight:700;font-size:1.3rem;color:#0a2e3f;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.title span{background:#1e5f7a;color:#fff;font-size:.75rem;padding:4px 12px;border-radius:30px;font-weight:500;}
+.title .hard-badge{background:#c92a2a;color:#fff;font-size:.7rem;padding:3px 10px;border-radius:30px;font-weight:700;}
+.timer-box{background:#0b2b3b;color:#d4f0ff;padding:8px 20px;border-radius:50px;font-weight:700;font-size:1.1rem;letter-spacing:1px;}
+.stats-bar{display:flex;justify-content:space-between;align-items:center;background:#e3edf2;padding:10px 22px;border-radius:40px;margin-bottom:22px;font-weight:600;color:#0a2e3f;flex-wrap:wrap;gap:10px;}
+.score-tier{background:#1d4a5e;color:#f0f9ff;padding:4px 18px;border-radius:40px;font-weight:700;}
+.questions-wrapper{display:flex;flex-direction:column;gap:16px;}
+.q-card{background:#fff;border-radius:20px;padding:20px 24px;border:1px solid #d9e6ed;box-shadow:0 6px 14px -8px rgba(0,40,60,.18);transition:all .25s;}
+.q-card.answered{border-color:#8fc5de;background:#f5fbfe;}
+.q-text{font-size:1.05rem;font-weight:600;color:#0b2b3b;line-height:1.5;margin-bottom:14px;}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.option{background:#f2f8fc;border-radius:50px;padding:11px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s;font-weight:500;color:#1d3b4b;border:1.5px solid #cbdde8;font-size:.95rem;}
+.option:hover{background:#e1eff7;border-color:#5093b0;}
+.option.selected{background:#d4e9f5;border-color:#1e6f8f;box-shadow:0 0 0 2px #b3d9ec;font-weight:600;}
+.option.correct-highlight{background:#d4f0d4;border-color:#2b8a3e;color:#14532d;}
+.option.wrong-highlight{background:#ffe0e0;border-color:#c92a2a;color:#7f1d1d;}
+.option input[type="radio"]{width:18px;height:18px;accent-color:#1e6f8f;cursor:pointer;flex-shrink:0;}
+.option span{word-break:break-word;}
+.submit-row{display:flex;justify-content:center;margin-top:28px;}
+.btn-submit{background:#ff8c42;border:none;padding:16px 60px;border-radius:60px;font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 10px 20px -6px #b85a1a;transition:all .2s;color:#1e2c33;letter-spacing:.5px;}
+.btn-submit:hover:not(:disabled){background:#f5782e;transform:translateY(-2px);}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;}
+.result-panel{background:#e9f2f8;border-radius:24px;padding:22px 28px;margin-top:24px;display:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;border:2px solid #b8d2e2;}
+.result-panel.show{display:flex;}
+.final-score{font-size:1.7rem;font-weight:800;color:#0a2e3f;}
+.final-tier{background:#1d4a5e;color:#f0f9ff;padding:10px 26px;border-radius:60px;font-weight:700;font-size:1.2rem;}
+.data-note{font-size:.78rem;color:#4f6e7e;margin-top:10px;text-align:center;}
+.footer{text-align:center;margin-top:18px;color:#4f6e7e;font-size:.85rem;font-weight:500;}
+@media(max-width:700px){.options-grid{grid-template-columns:1fr;}.q-text{font-size:.98rem;}.quiz-container{padding:16px;}.btn-submit{padding:14px 36px;}}
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <div class="header">
+    <div class="title">📚 Class 9 CBSE <span>Science</span> <span class="hard-badge">HARD 80</span></div>
+    <div class="timer-box">⏳ <span id="timerDisplay">40:00</span></div>
+  </div>
+
+  <div class="stats-bar">
+    <div>Answered: <span id="answeredCount">0</span>/80</div>
+    <div class="score-tier" id="tierDisplay">Tier: —</div>
+    <div>⏱️ 40 minutes</div>
+  </div>
+
+  <div class="questions-wrapper" id="questionsWrapper"></div>
+
+  <div class="submit-row">
+    <button class="btn-submit" id="submitBtn">✅ SUBMIT QUIZ</button>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div class="final-score" id="finalScoreText">Score: 0/80</div>
+    <div class="final-tier" id="finalTierText">Tier: —</div>
+  </div>
+
+  <div class="data-note">🔒 This device info is stored locally in your browser cache (localStorage). No data is sent anywhere.</div>
+  <div class="footer">Tissues • Atoms & Molecules • Work, Energy & Simple Machines</div>
+</div>
+
+<script>
+// ===== 80 HARD QUESTIONS =====
+const questions = [
+// ===== TISSUES (27) =====
+{q:"Which tissue has cells with unevenly thickened walls due to pectin at corners and gives flexibility?",options:["Sclerenchyma","Collenchyma","Parenchyma","Xylem"],correct:1},
+{q:"Meristematic cells are characterized by:",options:["Large central vacuole and thick walls","Small cells, thin walls, dense cytoplasm, prominent nuclei","Dead cells with lignified walls","Intercellular spaces and suberin deposition"],correct:1},
+{q:"Assertion (A): Xylem is a complex permanent tissue. Reason (R): Xylem has more than one type of cells working as a unit.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Dead, elongated, tapering cells with pits in xylem are:",options:["Sieve tubes","Tracheids","Companion cells","Collenchyma"],correct:1},
+{q:"'Open' vascular bundles in dicot stem are due to presence of:",options:["Sclerenchyma cap","Cambium between xylem and phloem","Phloem parenchyma","Xylem vessels"],correct:1},
+{q:"Which is NOT a function of plant epidermis?",options:["Protection against water loss","Gas exchange via stomata","Photosynthesis","Absorption of water in roots"],correct:2},
+{q:"Living cells with thin primary walls and intercellular spaces that store food are:",options:["Sclerenchyma","Collenchyma","Parenchyma","Epidermis"],correct:2},
+{q:"Assertion (A): Cardiac muscle is involuntary and striated. Reason (R): It has intercalated discs for synchronized contraction.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Fluid connective tissue with plasma, RBCs, WBCs and platelets is:",options:["Areolar tissue","Blood","Adipose tissue","Cartilage"],correct:1},
+{q:"Haversian canals in bone contain:",options:["Only lymph","Blood vessels and nerves","Only osteocytes","Only collagen fibres"],correct:1},
+{q:"Correct match of epithelium with location:",options:["Squamous epithelium – trachea","Cuboidal epithelium – kidney tubules","Columnar epithelium – skin","Ciliated epithelium – alveoli"],correct:1},
+{q:"Assertion (A): Sclerenchyma cells are dead and give mechanical strength. Reason (R): They have thick lignified walls with no protoplasm at maturity.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Tissue connecting muscle to bone, made of dense collagen fibres:",options:["Ligament","Tendon","Cartilage","Areolar tissue"],correct:1},
+{q:"Matrix of cartilage is:",options:["Hard and calcified like bone","Fluid like plasma","Firm and flexible due to chondroitin sulphate and collagen","Made of cellulose"],correct:2},
+{q:"Which phloem components are living?",options:["Phloem fibres only","Sieve tubes and companion cells","Xylem vessels","Tracheids"],correct:1},
+{q:"In monocot stem, 'closed' vascular bundles mean:",options:["Cambium is present","Cambium is absent","Xylem is absent","Phloem is absent"],correct:1},
+{q:"Glandular epithelium example:",options:["Squamous cells of skin","Goblet cells of intestine","Cuboidal cells of kidney tubules","Ciliated cells of fallopian tube"],correct:1},
+{q:"Which would NOT be seen in areolar tissue?",options:["Fibroblasts","Chondrocytes in lacunae","Collagen fibres","Mast cells"],correct:1},
+{q:"Secondary growth in woody plants is due to:",options:["Apical meristem","Intercalary meristem","Vascular cambium and cork cambium","Parenchyma"],correct:2},
+{q:"Assertion (A): Smooth muscle is non-striated and involuntary. Reason (R): It is found in walls of blood vessels and intestine.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Which tissue provides buoyancy and insulation in animals?",options:["Areolar tissue","Adipose tissue","Cartilage","Blood"],correct:1},
+{q:"Intercalary meristem is located:",options:["At root and shoot tips","At base of internodes and leaf bases","In the cortex","In the pith"],correct:1},
+{q:"Which of the following is a dead component of phloem?",options:["Sieve tube","Companion cell","Phloem fibre","Phloem parenchyma"],correct:2},
+{q:"Which epithelium is best suited for diffusion?",options:["Columnar epithelium","Cuboidal epithelium","Squamous epithelium","Ciliated epithelium"],correct:2},
+{q:"Nervous tissue is made up of:",options:["Chondrocytes","Osteocytes","Neurons and neuroglia","Myocytes"],correct:2},
+{q:"Which of the following has a fluid matrix?",options:["Cartilage","Bone","Blood","Tendon"],correct:2},
+{q:"Cork cells are dead and have:",options:["Cellulose walls","Suberin deposition making them impermeable to water and gases","Lignin only","Pectin walls"],correct:1},
+
+// ===== ATOMS AND MOLECULES (27) =====
+{q:"Mass percentage of oxygen in water (H=1, O=16):",options:["11.11%","50%","66.67%","88.89%"],correct:3},
+{q:"Compound X₂Y₃; atomic mass X=20, Y=30. Molar mass:",options:["100 g/mol","130 g/mol","90 g/mol","150 g/mol"],correct:1},
+{q:"Assertion (A): One mole of any gas occupies 22.4 L at STP. Reason (R): Avogadro's law says equal volumes of gases at same T and P contain equal molecules.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Molecules in 4.4 g CO₂ (C=12, O=16):",options:["6.022×10²³","6.022×10²²","3.011×10²²","1.204×10²³"],correct:1},
+{q:"Atoms in one formula unit of Mg(OH)₂:",options:["4","3","5","6"],correct:2},
+{q:"Which contains maximum number of atoms?",options:["1 mole CO₂","1 mole O₂","1 mole H₂O","1 mole He"],correct:0},
+{q:"Atomic number 11, mass number 23. Neutrons:",options:["11","23","12","34"],correct:2},
+{q:"Assertion (A): Law of constant proportions is Proust's law. Reason (R): A pure compound has same elements in same proportion by mass.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Molecular mass 44. Volume of 11 g gas at STP:",options:["11.2 L","5.6 L","22.4 L","44.8 L"],correct:1},
+{q:"Correct formula of calcium phosphate:",options:["Ca(PO₄)₂","Ca₃(PO₄)₂","Ca₂(PO₄)₃","Ca₃PO₄"],correct:1},
+{q:"Moles in 9 g of water:",options:["1 mol","0.5 mol","2 mol","0.25 mol"],correct:1},
+{q:"Assertion (A): Valency is combining capacity of an atom. Reason (R): Valency of oxygen is 2 and hydrogen is 1.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Compound from X (valency 3) and Y (valency 2):",options:["XY","X₂Y₃","X₃Y₂","X₂Y"],correct:1},
+{q:"Oxygen needed to react completely with 2 g H₂ to form water:",options:["8 g","4 g","16 g","32 g"],correct:2},
+{q:"Which statement about mole is INCORRECT?",options:["1 mole contains 6.022×10²³ particles","1 mole of water weighs 18 g","1 mole of gas occupies 22.4 L at ALL temperatures and pressures","1 mole contains Avogadro number of entities"],correct:2},
+{q:"Water of crystallization in washing soda Na₂CO₃·10H₂O:",options:["2","5","10","1"],correct:2},
+{q:"Mass ratio of carbon to oxygen in CO₂:",options:["1:2","3:4","3:8","2:3"],correct:2},
+{q:"Assertion (A): Isotopes have same atomic number but different mass numbers. Reason (R): Isotopes have different number of neutrons.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Ions in 1 mole of NaCl:",options:["6.022×10²³","2×6.022×10²³","3.011×10²³","1.204×10²⁴"],correct:1},
+{q:"40% C, 6.7% H, 53.3% O by mass. Empirical formula:",options:["C₂H₄O","CHO","CH₂O","C₂H₆O"],correct:2},
+{q:"Which is a polyatomic ion?",options:["Na⁺","Cl⁻","SO₄²⁻","Mg²⁺"],correct:2},
+{q:"Atomicity of phosphorus (P₄):",options:["1","2","3","4"],correct:3},
+{q:"Mass of 1 mole of nitrogen gas (N₂):",options:["14 g","28 g","32 g","44 g"],correct:1},
+{q:"Chemical formula of quicklime:",options:["CaCO₃","Ca(OH)₂","CaO","CaSO₄"],correct:2},
+{q:"Which is NOT a noble gas?",options:["Helium","Neon","Nitrogen","Argon"],correct:2},
+{q:"Valency of magnesium:",options:["1","3","4","2"],correct:3},
+{q:"Number of molecules in 18 g water:",options:["3.011×10²³","6.022×10²³","6.022×10²²","1.204×10²⁴"],correct:1},
+
+// ===== WORK, ENERGY & SIMPLE MACHINES (26) =====
+{q:"Force 10 N displaces body 5 m at 60° to force. Work done:",options:["50 J","25 J","43.3 J","0 J"],correct:1},
+{q:"Body 2 kg dropped from 10 m. KE just before hitting ground (g=10):",options:["100 J","20 J","200 J","400 J"],correct:2},
+{q:"Assertion (A): Coolie carrying load on head on horizontal platform does no work against gravity. Reason (R): Displacement is perpendicular to force of gravity.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Machine efficiency 80%, input work 500 J. Output work:",options:["500 J","625 J","400 J","100 J"],correct:2},
+{q:"Lever: load arm 20 cm, effort arm 80 cm. Mechanical advantage:",options:["0.25","4","60","100"],correct:1},
+{q:"Pump lifts 100 kg water to 10 m in 20 s. Power (g=10):",options:["1000 W","200 W","500 W","50 W"],correct:2},
+{q:"KE increased by 300%. Percentage increase in momentum:",options:["300%","150%","200%","100%"],correct:3},
+{q:"Assertion (A): Mechanical advantage of single fixed pulley is 1. Reason (R): It changes direction of effort but does not multiply force.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"5 kg body moving at 4 m/s stopped in 2 s. Work done by force:",options:["40 J","-40 J","-20 J","20 J"],correct:1},
+{q:"Inclined plane length 5 m lifts 100 N load to 1 m height. Effort (no friction):",options:["100 N","500 N","20 N","5 N"],correct:2},
+{q:"Which is NOT an example of potential energy?",options:["Water stored in a dam","Stretched spring","Moving car","Stone at top of cliff"],correct:2},
+{q:"Assertion (A): Power is rate of doing work. Reason (R): 1 watt = 1 joule per second.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"Wheelbarrow is which class of lever?",options:["Class I","Class III","Class II","Pulley"],correct:2},
+{q:"Work in lifting 10 kg to 5 m (g=9.8):",options:["50 J","98 J","490 J","4900 J"],correct:2},
+{q:"Velocity ratio 5, efficiency 80%. Mechanical advantage:",options:["5","6.25","4","0.8"],correct:2},
+{q:"Assertion (A): Energy converts from one form to another. Reason (R): Total energy before and after conversion remains constant.",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:0},
+{q:"1 kg thrown up at 20 m/s. Maximum height (g=10):",options:["10 m","40 m","20 m","5 m"],correct:2},
+{q:"Which is a Class III lever?",options:["Scissors","See-saw","Human forearm","Wheelbarrow"],correct:2},
+{q:"Power 2 kW. Work in 5 minutes:",options:["10 kJ","100 kJ","600 kJ","600 J"],correct:2},
+{q:"2 kg block slides down frictionless incline of height 5 m. Speed at bottom (g=10):",options:["5 m/s","20 m/s","10 m/s","2 m/s"],correct:2},
+{q:"SI unit of work:",options:["Newton","Watt","Joule","Pascal"],correct:2},
+{q:"Work is zero when angle between force and displacement is:",options:["0°","45°","90°","180°"],correct:2},
+{q:"Formula for kinetic energy:",options:["mgh","mv","½mv²","½mv"],correct:2},
+{q:"Law of conservation of energy states energy:",options:["Can be created","Can be destroyed","Can neither be created nor destroyed","Always increases"],correct:2},
+{q:"1 kWh equals:",options:["1000 J","3600 J","3.6×10⁶ J","1 J"],correct:2},
+{q:"In a lever, fixed point is called:",options:["Effort","Load","Fulcrum","Axis"],correct:2}
+];
+
+// ===== STATE =====
+const TOTAL = questions.length;
+let selectedAnswers = new Array(TOTAL).fill(null);
+let quizSubmitted = false;
+let timeLeft = 40 * 60;
+let timerInterval = null;
+
+const questionsWrapper = document.getElementById('questionsWrapper');
+const submitBtn = document.getElementById('submitBtn');
+const timerDisplay = document.getElementById('timerDisplay');
+const answeredCountEl = document.getElementById('answeredCount');
+const tierDisplay = document.getElementById('tierDisplay');
+const resultPanel = document.getElementById('resultPanel');
+const finalScoreText = document.getElementById('finalScoreText');
+const finalTierText = document.getElementById('finalTierText');
+
+// ===== DEVICE / USER INFO COLLECTION =====
+function collectUserInfo(){
+  const nav = window.navigator;
+  const scr = window.screen;
+  const info = {
+    timestamp: new Date().toISOString(),
+    userAgent: nav.userAgent,
+    platform: nav.platform,
+    language: nav.language,
+    languages: nav.languages ? [...nav.languages] : [],
+    vendor: nav.vendor,
+    hardwareConcurrency: nav.hardwareConcurrency || 'unknown',
+    deviceMemory: nav.deviceMemory || 'unknown',
+    maxTouchPoints: nav.maxTouchPoints || 0,
+    screen: { width: scr.width, height: scr.height, colorDepth: scr.colorDepth, pixelDepth: scr.pixelDepth, availWidth: scr.availWidth, availHeight: scr.availHeight },
+    window: { innerWidth: window.innerWidth, innerHeight: window.innerHeight, devicePixelRatio: window.devicePixelRatio },
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    timezoneOffset: new Date().getTimezoneOffset(),
+    cookieEnabled: nav.cookieEnabled,
+    online: nav.onLine,
+    doNotTrack: nav.doNotTrack || 'unspecified',
+    referrer: document.referrer || 'direct',
+    pageURL: window.location.href,
+    localStorageAvailable: (()=>{ try{ localStorage.setItem('__test','1'); localStorage.removeItem('__test'); return true; }catch(e){ return false; } })(),
+    connection: (nav.connection && nav.connection.effectiveType) ? { effectiveType: nav.connection.effectiveType, downlink: nav.connection.downlink, rtt: nav.connection.rtt } : 'unknown'
+  };
+  return info;
+}
+
+// Cache user/device info in localStorage (accessible via DevTools > Application > Local Storage)
+function cacheUserInfo(){
+  const info = collectUserInfo();
+  try {
+    localStorage.setItem('cbse9_quiz_user_info', JSON.stringify(info));
+    // Store under window for easy console access too
+    window.__quizUserInfo = info;
+  } catch(e) { /* storage may be blocked */ }
+  return info;
+}
+
+// ===== TIER / SCORE =====
+function getTier(score){
+  const pct = (score/TOTAL)*100;
+  if(pct>=90) return '🏆 Platinum';
+  if(pct>=75) return '🥇 Gold';
+  if(pct>=60) return '🥈 Silver';
+  if(pct>=40) return '🥉 Bronze';
+  return '🌱 Beginner';
+}
+function computeScore(){
+  let c=0;
+  for(let i=0;i<TOTAL;i++){
+    if(selectedAnswers[i]!==null && selectedAnswers[i]===questions[i].correct) c++;
+  }
+  return c;
+}
+function updateTierDisplay(){
+  if(quizSubmitted) return;
+  tierDisplay.textContent=`Tier: ${getTier(computeScore())}`;
+}
+function updateAnsweredCount(){
+  const count = selectedAnswers.filter(x=>x!==null).length;
+  answeredCountEl.textContent = count;
+}
+
+// ===== RENDER ALL QUESTIONS ON ONE PAGE =====
+function renderAllQuestions(){
+  let html = '';
+  questions.forEach((q, idx)=>{
+    let optsHtml = '';
+    q.options.forEach((opt, optIdx)=>{
+      optsHtml += `
+        <label class="option" data-q="${idx}" data-opt="${optIdx}">
+          <input type="radio" name="q${idx}" value="${optIdx}">
+          <span>${opt}</span>
+        </label>`;
+    });
+    html += `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-text">${idx+1}. ${q.q}</div>
+        <div class="options-grid" id="opts-${idx}">${optsHtml}</div>
+      </div>`;
+  });
+  questionsWrapper.innerHTML = html;
+
+  // Attach listeners via delegation
+  questionsWrapper.addEventListener('click', (e)=>{
+    if(quizSubmitted) return;
+    const label = e.target.closest('.option');
+    if(!label) return;
+    const qIdx = parseInt(label.dataset.q);
+    const optIdx = parseInt(label.dataset.opt);
+    const radio = label.querySelector('input[type="radio"]');
+    if(radio) radio.checked = true;
+    selectOption(qIdx, optIdx);
+  });
+
+  questionsWrapper.addEventListener('change', (e)=>{
+    if(quizSubmitted) return;
+    if(e.target.matches('input[type="radio"]')){
+      const label = e.target.closest('.option');
+      if(!label) return;
+      selectOption(parseInt(label.dataset.q), parseInt(label.dataset.opt));
+    }
+  });
+}
+
+function selectOption(qIdx, optIdx){
+  if(quizSubmitted) return;
+  selectedAnswers[qIdx] = optIdx;
+  // update highlight for this question only
+  const card = document.getElementById(`opts-${qIdx}`);
+  if(card){
+    card.querySelectorAll('.option').forEach(l=>l.classList.remove('selected'));
+    const sel = card.querySelector(`.option[data-opt="${optIdx}"]`);
+    if(sel) sel.classList.add('selected');
+  }
+  document.getElementById(`qcard-${qIdx}`).classList.add('answered');
+  updateAnsweredCount();
+  updateTierDisplay();
+}
+
+// ===== TIMER =====
+function startTimer(){
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(()=>{
+    if(quizSubmitted){ clearInterval(timerInterval); return; }
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft<=0){
+      clearInterval(timerInterval);
+      timeLeft=0;
+      updateTimerDisplay();
+      if(!quizSubmitted) submitQuiz(true);
+    }
+  },1000);
+}
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft/60), s = timeLeft%60;
+  timerDisplay.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// ===== SUBMIT: highlight ALL wrong (red) & correct (green) =====
+function submitQuiz(auto=false){
+  if(quizSubmitted) return;
+  quizSubmitted = true;
+  if(timerInterval) clearInterval(timerInterval);
+
+  // Disable all radios
+  document.querySelectorAll('input[type="radio"]').forEach(r=>r.disabled=true);
+  submitBtn.disabled = true;
+  submitBtn.textContent = '✅ SUBMITTED';
+
+  // Highlight all questions: wrong = red, correct = green
+  questions.forEach((q, idx)=>{
+    const card = document.getElementById(`opts-${idx}`);
+    if(!card) return;
+    const selected = selectedAnswers[idx];
+    card.querySelectorAll('.option').forEach(label=>{
+      const optIdx = parseInt(label.dataset.opt);
+      label.classList.remove('selected');
+      if(optIdx === q.correct){
+        label.classList.add('correct-highlight');
+      }
+      if(selected !== null && optIdx === selected && selected !== q.correct){
+        label.classList.add('wrong-highlight');
+      }
+    });
+  });
+
+  // Show result
+  const score = computeScore();
+  const tier = getTier(score);
+  finalScoreText.textContent = `Score: ${score}/${TOTAL}`;
+  finalTierText.textContent = `Tier: ${tier}`;
+  resultPanel.classList.add('show');
+  tierDisplay.textContent = `Tier: ${tier}`;
+
+  // Cache final result + device info
+  try {
+    const resultData = {
+      submittedAt: new Date().toISOString(),
+      score, total: TOTAL, tier,
+      autoSubmitted: auto,
+      answers: selectedAnswers,
+      userInfo: window.__quizUserInfo || collectUserInfo()
+    };
+    localStorage.setItem('cbse9_quiz_result', JSON.stringify(resultData));
+    window.__quizResult = resultData;
+  } catch(e){}
+
+  if(auto) alert("⏰ Time is up! Quiz submitted automatically.");
+  // Scroll to result panel
+  resultPanel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+// ===== INIT =====
+function init(){
+  const info = cacheUserInfo(); // collects + caches device/user info
+  console.log('User/Device info cached:', info);
+
+  renderAllQuestions();
+  updateTimerDisplay();
+  updateAnsweredCount();
+  tierDisplay.textContent = `Tier: ${getTier(0)}`;
+  resultPanel.classList.remove('show');
+  submitBtn.disabled = false;
+  startTimer();
+}
+
+submitBtn.addEventListener('click', ()=>submitQuiz(false));
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
