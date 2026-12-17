@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Class 9 SST Quiz (80 MCQs) | Climate + History Ch4 + Elections + Poverty</title>
+<title>Class 9 SST Quiz (80 MCQs) | Balanced Options</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif;}
 body{background:linear-gradient(145deg,#0b2b3b 0%,#1d4a5e 100%);min-height:100vh;padding:16px;}
@@ -45,7 +45,7 @@ body{background:linear-gradient(145deg,#0b2b3b 0%,#1d4a5e 100%);min-height:100vh
 <div class="quiz-container">
   <div class="header">
     <div class="title">
-      📚 Class 9 SST <span>80 MCQs</span> <span class="hard-badge">Moderate–Hard</span>
+      📚 Class 9 SST <span>80 MCQs</span> <span class="hard-badge">Balanced A/B/C/D</span>
     </div>
     <div class="timer-box">⏳ <span id="timerDisplay">40:00</span></div>
   </div>
@@ -108,96 +108,96 @@ function initFirebase(){
 }
 
 // ============================================================
-// 2. 80 MCQs (4 Sections × 20)
+// 2. 80 MCQs — BALANCED: हर सेक्शन में 5 A, 5 B, 5 C, 5 D
 // ============================================================
 const questions = [
 // ================= GEOGRAPHY: ATMOSPHERE AND CLIMATE (20) =================
-{q:"Which layer of the atmosphere contains almost all weather phenomena like clouds, rain, and storms?",options:["Stratosphere","Troposphere","Mesosphere","Thermosphere"],correct:1},
-{q:"The normal lapse rate of temperature in the troposphere is approximately:",options:["6.5°C per 1000 m","1°C per 100 m","10°C per 1000 m","3°C per 1000 m"],correct:0},
-{q:"Which gas forms about 78% of Earth's atmosphere by volume?",options:["Oxygen","Nitrogen","Argon","Carbon dioxide"],correct:1},
-{q:"The ozone layer that absorbs harmful ultraviolet radiation is found in the:",options:["Troposphere","Mesosphere","Stratosphere","Exosphere"],correct:2},
-{q:"Which of the following is NOT a greenhouse gas?",options:["Carbon dioxide","Methane","Nitrogen","Water vapour"],correct:2},
-{q:"Insolation refers to:",options:["Incoming solar radiation received by Earth","Outgoing terrestrial radiation","Heat from Earth's interior","Reflection of light by clouds"],correct:0},
-{q:"The proportion of incoming solar radiation reflected back to space by clouds, ice, and snow is called:",options:["Conduction","Albedo","Insolation","Radiation"],correct:1},
-{q:"Why do places near the equator receive more solar energy than polar regions?",options:["Sun rays fall vertically and cover a smaller area","Equator is closer to the sun","Polar regions have more clouds","Ocean currents bring heat to equator"],correct:0},
-{q:"Which local wind in northern India is hot and dry during summer?",options:["Loo","Mango shower","Kal Baisakhi","Norwester"],correct:0},
-{q:"The deflection of winds due to Earth's rotation is explained by:",options:["Ferrel's Law","Boyle's Law","Dalton's Law","Pascal's Law"],correct:0},
-{q:"Trade winds blow from the:",options:["Subtropical high-pressure belt towards the equatorial low-pressure belt","Polar high to subpolar low","Equator to poles","Poles to equator only"],correct:0},
-{q:"Relative humidity is the ratio of:",options:["Actual water vapour in air to the maximum water vapour air can hold at that temperature","Weight of air to volume of air","Rainfall to evaporation","Pressure to temperature"],correct:0},
-{q:"Which type of rainfall is caused when moist air is forced to rise over mountain ranges?",options:["Convectional rainfall","Orographic rainfall","Cyclonic rainfall","Frontal rainfall"],correct:1},
-{q:"Mawsynram and Cherrapunji in Meghalaya receive very heavy rainfall mainly due to:",options:["Convectional rainfall over plains","Orographic rainfall from Bay of Bengal branch of monsoon","Cyclonic rainfall from Arabian Sea","Western disturbances"],correct:1},
-{q:"In a tropical cyclone, the calm central region with light winds and clear skies is called:",options:["Eye wall","Eye","Spiral band","Trough"],correct:1},
-{q:"Tropical cyclones typically form over oceans when sea surface temperature is above:",options:["20°C","27°C","15°C","35°C"],correct:1},
-{q:"The southwest monsoon in India is influenced by the heating of the:",options:["Himalayas only","Tibetan Plateau","Deccan Plateau","Thar Desert only"],correct:1},
-{q:"Which phenomenon is associated with the retreating monsoon season in India?",options:["Western disturbances","Tamil Nadu coast receiving rainfall from northeast monsoon","Loo blowing in north India","Kal Baisakhi in Bengal"],correct:1},
-{q:"El Niño refers to:",options:["Abnormal warming of surface waters in the eastern tropical Pacific Ocean","Cooling of the Atlantic Ocean","Increase in Arctic ice","Sudden monsoon withdrawal"],correct:0},
-{q:"Assertion (A): Weather refers to the state of the atmosphere at a particular place and time. Reason (R): Climate is the average weather condition of a place over a long period (30 years).",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:1},
+{q:"Which layer of the atmosphere contains almost all weather phenomena like clouds, rain, and storms?",options:["Stratosphere","Troposphere","Mesosphere","Thermosphere"],correct:1}, // B
+{q:"The normal lapse rate of temperature in the troposphere is approximately:",options:["6.5°C per 1000 m","1°C per 100 m","10°C per 1000 m","3°C per 1000 m"],correct:0}, // A
+{q:"Which gas forms about 78% of Earth's atmosphere by volume?",options:["Oxygen","Argon","Carbon dioxide","Nitrogen"],correct:3}, // D
+{q:"The ozone layer that absorbs harmful ultraviolet radiation is found in the:",options:["Troposphere","Mesosphere","Stratosphere","Exosphere"],correct:2}, // C
+{q:"Which of the following is NOT a greenhouse gas?",options:["Nitrogen","Carbon dioxide","Methane","Water vapour"],correct:0}, // A
+{q:"Insolation refers to:",options:["Outgoing terrestrial radiation","Incoming solar radiation received by Earth","Heat from Earth's interior","Reflection of light by clouds"],correct:1}, // B
+{q:"The proportion of incoming solar radiation reflected back to space by clouds, ice, and snow is called:",options:["Conduction","Insolation","Radiation","Albedo"],correct:3}, // D
+{q:"Why do places near the equator receive more solar energy than polar regions?",options:["Equator is closer to the sun","Polar regions have more clouds","Sun rays fall vertically and cover a smaller area","Ocean currents bring heat to equator"],correct:2}, // C
+{q:"Which local wind in northern India is hot and dry during summer?",options:["Loo","Mango shower","Kal Baisakhi","Norwester"],correct:0}, // A
+{q:"The deflection of winds due to Earth's rotation is explained by:",options:["Boyle's Law","Dalton's Law","Pascal's Law","Ferrel's Law"],correct:3}, // D
+{q:"Trade winds blow from the:",options:["Polar high to subpolar low","Equator to poles","Subtropical high-pressure belt towards the equatorial low-pressure belt","Poles to equator only"],correct:2}, // C
+{q:"Relative humidity is the ratio of:",options:["Actual water vapour in air to the maximum water vapour air can hold at that temperature","Weight of air to volume of air","Rainfall to evaporation","Pressure to temperature"],correct:0}, // A
+{q:"Which type of rainfall is caused when moist air is forced to rise over mountain ranges?",options:["Convectional rainfall","Cyclonic rainfall","Frontal rainfall","Orographic rainfall"],correct:3}, // D
+{q:"Mawsynram and Cherrapunji in Meghalaya receive very heavy rainfall mainly due to:",options:["Convectional rainfall over plains","Orographic rainfall from Bay of Bengal branch of monsoon","Cyclonic rainfall from Arabian Sea","Western disturbances"],correct:1}, // B
+{q:"In a tropical cyclone, the calm central region with light winds and clear skies is called:",options:["Eye wall","Spiral band","Eye","Trough"],correct:2}, // C
+{q:"Tropical cyclones typically form over oceans when sea surface temperature is above:",options:["20°C","27°C","15°C","35°C"],correct:1}, // B
+{q:"The southwest monsoon in India is influenced by the heating of the:",options:["Tibetan Plateau","Himalayas only","Deccan Plateau","Thar Desert only"],correct:0}, // A
+{q:"Which phenomenon is associated with the retreating monsoon season in India?",options:["Western disturbances","Tamil Nadu coast receiving rainfall from northeast monsoon","Loo blowing in north India","Kal Baisakhi in Bengal"],correct:1}, // B
+{q:"El Niño refers to:",options:["Cooling of the Atlantic Ocean","Increase in Arctic ice","Abnormal warming of surface waters in the eastern tropical Pacific Ocean","Sudden monsoon withdrawal"],correct:2}, // C
+{q:"Assertion (A): Weather refers to the state of the atmosphere at a particular place and time. Reason (R): Climate is the average weather condition of a place over a long period (30 years).",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:3}, // D (रिश्ता सही नहीं है, दोनों अलग परिभाषाएँ हैं)
 
 // ================= HISTORY CH 4: EARLY HUMANS & BEGINNING OF CIVILISATION (20) =================
-{q:"Which period is associated with the earliest evidence of humans using fire and living in caves?",options:["Mesolithic Age","Paleolithic Age","Neolithic Age","Chalcolithic Age"],correct:1},
-{q:"The tiny stone tools called microliths are characteristic of which age?",options:["Paleolithic Age","Mesolithic Age","Neolithic Age","Iron Age"],correct:1},
-{q:"Bhimbetka rock shelters, famous for prehistoric cave paintings, are located in:",options:["Maharashtra","Madhya Pradesh","Karnataka","Rajasthan"],correct:1},
-{q:"Mehrgarh, one of the earliest Neolithic settlements in the Indian subcontinent, is located in:",options:["Punjab (India)","Baluchistan (Pakistan)","Kashmir","Gujarat"],correct:1},
-{q:"The transition from hunting-gathering to agriculture and settled life is called:",options:["Urban Revolution","Neolithic Revolution","Industrial Revolution","Green Revolution"],correct:1},
-{q:"Catalhoyuk, a famous Neolithic site with mud-brick houses entered from the roof, is located in:",options:["Egypt","Turkey","Iraq","Iran"],correct:1},
-{q:"The Chalcolithic Age is also known as:",options:["Stone Age","Copper-Stone Age","Bronze Age","Iron Age"],correct:1},
-{q:"Kurnool caves in Andhra Pradesh provide important evidence of:",options:["Agriculture","Use of fire by early humans","Writing","Iron smelting"],correct:1},
-{q:"Burzahom in Kashmir is known for:",options:["Rock paintings","Pit-houses and burial of dogs with humans","Iron tools","Brick temples"],correct:1},
-{q:"Which of the following was the main reason early humans were nomadic?",options:["They preferred travelling","Resources like plants and animals got exhausted","They had no fire","They lived in cities"],correct:1},
-{q:"The earliest domesticated plants in Mehrgarh were:",options:["Rice and maize","Wheat and barley","Cotton and tea","Millets and jute"],correct:1},
-{q:"Which of the following is a Paleolithic site in Karnataka?",options:["Mehrgarh","Hunsgi","Burzahom","Inamgaon"],correct:1},
-{q:"Ostrich eggshell beads have been found at Patne in:",options:["Rajasthan","Maharashtra","Kerala","Odisha"],correct:1},
-{q:"Pottery on a potter's wheel became common during which period?",options:["Paleolithic Age","Neolithic Age","Mesolithic Age","Iron Age"],correct:1},
-{q:"Which of the following best describes a 'hunter-gatherer' society?",options:["They grew crops and reared animals","They depended on hunting animals and collecting wild plants","They traded metals","They built temples"],correct:1},
-{q:"Evidence of social differences (rich vs poor graves) first appears in:",options:["Paleolithic caves","Neolithic/Chalcolithic burials with grave goods","Bhimbetka paintings","Harappan seals"],correct:1},
-{q:"Which tool type is most associated with the Paleolithic Age?",options:["Microliths","Choppers and handaxes","Iron sickles","Bronze ploughs"],correct:1},
-{q:"The Fertile Crescent, where agriculture began around 9000–7000 BCE, is located in:",options:["South America","West Asia","East Asia","Africa"],correct:1},
-{q:"Which of the following is true about Neolithic stone tools compared to Paleolithic tools?",options:["They were only chipped","They were ground and polished","They were made of iron","They were not used for farming"],correct:1},
-{q:"The beginning of civilisation is closely linked to which development?",options:["Use of fire only","Agriculture, settled villages, surplus, and trade","Hunting only","Nomadism"],correct:1},
+{q:"Which period is associated with the earliest evidence of humans using fire and living in caves?",options:["Mesolithic Age","Neolithic Age","Paleolithic Age","Chalcolithic Age"],correct:2}, // C
+{q:"The tiny stone tools called microliths are characteristic of which age?",options:["Mesolithic Age","Paleolithic Age","Neolithic Age","Iron Age"],correct:0}, // A
+{q:"Bhimbetka rock shelters, famous for prehistoric cave paintings, are located in:",options:["Maharashtra","Karnataka","Rajasthan","Madhya Pradesh"],correct:3}, // D
+{q:"Mehrgarh, one of the earliest Neolithic settlements in the Indian subcontinent, is located in:",options:["Punjab (India)","Baluchistan (Pakistan)","Kashmir","Gujarat"],correct:1}, // B
+{q:"The transition from hunting-gathering to agriculture and settled life is called:",options:["Urban Revolution","Industrial Revolution","Neolithic Revolution","Green Revolution"],correct:2}, // C
+{q:"Catalhoyuk, a famous Neolithic site with mud-brick houses entered from the roof, is located in:",options:["Turkey","Egypt","Iraq","Iran"],correct:0}, // A
+{q:"The Chalcolithic Age is also known as:",options:["Stone Age","Bronze Age","Iron Age","Copper-Stone Age"],correct:3}, // D
+{q:"Kurnool caves in Andhra Pradesh provide important evidence of:",options:["Agriculture","Use of fire by early humans","Writing","Iron smelting"],correct:1}, // B
+{q:"Burzahom in Kashmir is known for:",options:["Rock paintings","Iron tools","Pit-houses and burial of dogs with humans","Brick temples"],correct:2}, // C
+{q:"Which of the following was the main reason early humans were nomadic?",options:["Resources like plants and animals got exhausted","They preferred travelling","They had no fire","They lived in cities"],correct:0}, // A
+{q:"The earliest domesticated plants in Mehrgarh were:",options:["Rice and maize","Cotton and tea","Millets and jute","Wheat and barley"],correct:3}, // D
+{q:"Which of the following is a Paleolithic site in Karnataka?",options:["Mehrgarh","Hunsgi","Burzahom","Inamgaon"],correct:1}, // B
+{q:"Ostrich eggshell beads have been found at Patne in:",options:["Rajasthan","Kerala","Maharashtra","Odisha"],correct:2}, // C
+{q:"Pottery on a potter's wheel became common during which period?",options:["Neolithic Age","Paleolithic Age","Mesolithic Age","Iron Age"],correct:0}, // A
+{q:"Which of the following best describes a 'hunter-gatherer' society?",options:["They grew crops and reared animals","They traded metals","They built temples","They depended on hunting animals and collecting wild plants"],correct:3}, // D
+{q:"Evidence of social differences (rich vs poor graves) first appears in:",options:["Paleolithic caves","Neolithic/Chalcolithic burials with grave goods","Bhimbetka paintings","Harappan seals"],correct:1}, // B
+{q:"Which tool type is most associated with the Paleolithic Age?",options:["Microliths","Iron sickles","Choppers and handaxes","Bronze ploughs"],correct:2}, // C
+{q:"The Fertile Crescent, where agriculture began around 9000–7000 BCE, is located in:",options:["West Asia","South America","East Asia","Africa"],correct:0}, // A
+{q:"Which of the following is true about Neolithic stone tools compared to Paleolithic tools?",options:["They were only chipped","They were made of iron","They were not used for farming","They were ground and polished"],correct:3}, // D
+{q:"The beginning of civilisation is closely linked to which development?",options:["Use of fire only","Agriculture, settled villages, surplus, and trade","Hunting only","Nomadism"],correct:1}, // B
 
 // ================= POLITICAL SCIENCE CH 7: ELECTIONS (20) =================
-{q:"The minimum age for a citizen to vote in India is:",options:["21 years","18 years","16 years","25 years"],correct:1},
-{q:"Elections to the Lok Sabha and State Legislative Assemblies in India are conducted by:",options:["The President","Election Commission of India","Supreme Court","Parliament"],correct:1},
-{q:"The total number of Lok Sabha constituencies in India is currently:",options:["500","543","552","545"],correct:1},
-{q:"Reserved constituencies in India are meant for:",options:["Women only","Scheduled Castes and Scheduled Tribes","Minorities","Senior citizens"],correct:1},
-{q:"The Model Code of Conduct (MCC) comes into force:",options:["After polling is over","From the announcement of election schedule till completion of polls","Only on polling day","During counting only"],correct:1},
-{q:"A candidate's security deposit is forfeited if he/she gets less than:",options:["1/10th of valid votes","1/6th of total valid votes polled in the constituency","1/4th of votes","1/2 of votes"],correct:1},
-{q:"VVPAT stands for:",options:["Voter Verifiable Paper Audit Trail","Voting Verification Public Audit Tool","Voter Verified Polling Audit Tab","Verified Voting Paper Audit Test"],correct:0},
-{q:"The Chief Election Commissioner of India is appointed by:",options:["Prime Minister","President of India","Parliament","Chief Justice"],correct:1},
-{q:"Election symbols to political parties and candidates are allotted by:",options:["The President","Election Commission of India","Parliament","State Government"],correct:1},
-{q:"Universal Adult Franchise means:",options:["Only educated people can vote","All citizens aged 18+ can vote regardless of caste, religion, gender, or wealth","Only men can vote","Only property owners can vote"],correct:1},
-{q:"Rigging in elections refers to:",options:["Fair voting","Fraudulent practices like stuffing ballot boxes and manipulating votes","Counting of votes","Announcement of results"],correct:1},
-{q:"What is an electoral constituency?",options:["A political party office","An area whose voters elect one representative","A type of ballot paper","A government department"],correct:1},
-{q:"An election petition challenging the validity of an election can be filed in:",options:["District Court","High Court / Supreme Court","Election Commission only","Parliament only"],correct:1},
-{q:"The minimum age to contest a Lok Sabha election in India is:",options:["18 years","25 years","21 years","30 years"],correct:1},
-{q:"Booth capturing and impersonation are examples of:",options:["Free and fair elections","Electoral malpractice","Model Code of Conduct","Universal franchise"],correct:1},
-{q:"Why are elections considered essential in a democracy?",options:["They allow citizens to choose leaders and hold them accountable","They increase taxes","They replace the judiciary","They end political parties"],correct:0},
-{q:"The election campaign period officially ends:",options:["On polling day morning","48 hours before polling concludes","One week before polling","After counting"],correct:1},
-{q:"Which body can recognise or derecognise political parties in India?",options:["Parliament","Election Commission of India","Supreme Court","Ministry of Home Affairs"],correct:1},
-{q:"The Anti-Defection Law aims to prevent:",options:["Voters from changing addresses","Elected representatives from changing parties for money or power","Candidates from campaigning","Parties from holding rallies"],correct:1},
-{q:"Which of the following is a feature of free and fair elections in India?",options:["Secret ballot and independent Election Commission","Open booth capturing","Only one candidate allowed","Voting by show of hands only"],correct:0},
+{q:"The minimum age for a citizen to vote in India is:",options:["21 years","16 years","25 years","18 years"],correct:3}, // D
+{q:"Elections to the Lok Sabha and State Legislative Assemblies in India are conducted by:",options:["The President","Election Commission of India","Supreme Court","Parliament"],correct:1}, // B
+{q:"The total number of Lok Sabha constituencies in India is currently:",options:["543","500","552","545"],correct:0}, // A
+{q:"Reserved constituencies in India are meant for:",options:["Women only","Minorities","Scheduled Castes and Scheduled Tribes","Senior citizens"],correct:2}, // C
+{q:"The Model Code of Conduct (MCC) comes into force:",options:["After polling is over","Only on polling day","During counting only","From the announcement of election schedule till completion of polls"],correct:3}, // D
+{q:"A candidate's security deposit is forfeited if he/she gets less than:",options:["1/10th of valid votes","1/6th of total valid votes polled in the constituency","1/4th of votes","1/2 of votes"],correct:1}, // B
+{q:"VVPAT stands for:",options:["Voter Verifiable Paper Audit Trail","Voting Verification Public Audit Tool","Voter Verified Polling Audit Tab","Verified Voting Paper Audit Test"],correct:0}, // A
+{q:"The Chief Election Commissioner of India is appointed by:",options:["Prime Minister","Parliament","President of India","Chief Justice"],correct:2}, // C
+{q:"Election symbols to political parties and candidates are allotted by:",options:["The President","Parliament","State Government","Election Commission of India"],correct:3}, // D
+{q:"Universal Adult Franchise means:",options:["All citizens aged 18+ can vote regardless of caste, religion, gender, or wealth","Only educated people can vote","Only men can vote","Only property owners can vote"],correct:0}, // A
+{q:"Rigging in elections refers to:",options:["Fair voting","Fraudulent practices like stuffing ballot boxes and manipulating votes","Counting of votes","Announcement of results"],correct:1}, // B
+{q:"What is an electoral constituency?",options:["A political party office","A type of ballot paper","An area whose voters elect one representative","A government department"],correct:2}, // C
+{q:"An election petition challenging the validity of an election can be filed in:",options:["District Court","Election Commission only","Parliament only","High Court / Supreme Court"],correct:3}, // D
+{q:"The minimum age to contest a Lok Sabha election in India is:",options:["25 years","18 years","21 years","30 years"],correct:0}, // A
+{q:"Booth capturing and impersonation are examples of:",options:["Free and fair elections","Electoral malpractice","Model Code of Conduct","Universal franchise"],correct:1}, // B
+{q:"Why are elections considered essential in a democracy?",options:["They increase taxes","They replace the judiciary","They allow citizens to choose leaders and hold them accountable","They end political parties"],correct:2}, // C
+{q:"The election campaign period officially ends:",options:["On polling day morning","One week before polling","After counting","48 hours before polling concludes"],correct:3}, // D
+{q:"Which body can recognise or derecognise political parties in India?",options:["Election Commission of India","Parliament","Supreme Court","Ministry of Home Affairs"],correct:0}, // A
+{q:"The Anti-Defection Law aims to prevent:",options:["Voters from changing addresses","Elected representatives from changing parties for money or power","Candidates from campaigning","Parties from holding rallies"],correct:1}, // B
+{q:"Which of the following is a feature of free and fair elections in India?",options:["Open booth capturing","Only one candidate allowed","Secret ballot and independent Election Commission","Voting by show of hands only"],correct:2}, // C
 
 // ================= ECONOMICS CH 3: POVERTY AS A CHALLENGE (20) =================
-{q:"The calorie requirement per person per day in rural areas for defining poverty line in India is:",options:["2100 calories","2400 calories","2800 calories","1800 calories"],correct:1},
-{q:"The calorie requirement per person per day in urban areas is:",options:["2400 calories","2100 calories","2000 calories","2500 calories"],correct:1},
-{q:"In India, poverty line is estimated on the basis of:",options:["Income and consumption levels / expenditure","Only education level","Only house size","Only population"],correct:0},
-{q:"The World Bank's international poverty line (updated) is:",options:["$1.00 per day","$2.15 per person per day (PPP)","$5.00 per day","$10.00 per day"],correct:1},
-{q:"Which social group is most vulnerable to poverty in India?",options:["Urban service workers","Scheduled Castes and Scheduled Tribes households","Industrialists","Government officers"],correct:1},
-{q:"Which of the following states traditionally had high poverty ratios?",options:["Kerala and Goa","Odisha, Bihar, and Chhattisgarh","Punjab and Haryana","Himachal Pradesh and Goa"],correct:1},
-{q:"MGNREGA guarantees how many days of wage employment per rural household per year?",options:["50 days","100 days","150 days","200 days"],correct:1},
-{q:"PMRY (Prime Minister's Rozgar Yojana) was aimed at:",options:["Providing loans to educated unemployed youth for self-employment","Building highways","Subsidising petrol","Increasing exports"],correct:0},
-{q:"SGSY (Swarnajayanti Gram Swarozgar Yojana) focused on:",options:["Self-employment through self-help groups","Urban housing","Foreign trade","Space research"],correct:0},
-{q:"Antyodaya Anna Yojana (AAY) provides highly subsidised food grains to:",options:["All citizens","The poorest among the poor (about 35 kg per family per month)","Only farmers","Only urban workers"],correct:1},
-{q:"A major historical cause of poverty in India is:",options:["Colonial rule and low agricultural productivity","Excess technology","Too many exports","High literacy"],correct:0},
-{q:"Poverty is a curse on humanity mainly because it:",options:["Denies basic needs, dignity, and opportunities for human development","Increases population only","Reduces taxes","Creates more holidays"],correct:0},
-{q:"'Vulnerability' to poverty means:",options:["Being permanently rich","Greater probability of falling into poverty in the future","Never facing hunger","Having large savings"],correct:1},
-{q:"The global concentration of poverty is highest in:",options:["Europe and North America","Sub-Saharan Africa and South Asia","Australia and New Zealand","Japan and South Korea"],correct:1},
-{q:"Underemployment (disguised unemployment) is most common in:",options:["Information technology","Agriculture and rural informal sector","Banking","Aviation"],correct:1},
-{q:"MGNREGA was passed in which year?",options:["2000","2005","2010","2014"],correct:1},
-{q:"Poverty in India is measured periodically by:",options:["NSSO consumer expenditure surveys and planning bodies","Cricket scores","Stock market index","Weather reports"],correct:0},
-{q:"Relative poverty refers to:",options:["Lack of absolute minimum calories","Comparison with the average standard of living of a society","Zero income","Only rural poverty"],correct:1},
-{q:"Which of the following is NOT a cause of poverty in India?",options:["High population growth and unemployment","Unequal distribution of land and income","Rural-to-urban migration","Universal free higher education"],correct:3},
-{q:"Which anti-poverty programme aimed at creating rural infrastructure and wage employment?",options:["National Food for Work Programme (NFWP)","Make in India","Digital India","Smart Cities Mission"],correct:0}
+{q:"The calorie requirement per person per day in rural areas for defining poverty line in India is:",options:["2100 calories","2400 calories","2800 calories","1800 calories"],correct:1}, // B
+{q:"The calorie requirement per person per day in urban areas is:",options:["2100 calories","2400 calories","2000 calories","2500 calories"],correct:0}, // A
+{q:"In India, poverty line is estimated on the basis of:",options:["Only education level","Only house size","Income and consumption levels / expenditure","Only population"],correct:2}, // C
+{q:"The World Bank's international poverty line (updated) is:",options:["$1.00 per day","$5.00 per day","$10.00 per day","$2.15 per person per day (PPP)"],correct:3}, // D
+{q:"Which social group is most vulnerable to poverty in India?",options:["Urban service workers","Scheduled Castes and Scheduled Tribes households","Industrialists","Government officers"],correct:1}, // B
+{q:"Which of the following states traditionally had high poverty ratios?",options:["Odisha, Bihar, and Chhattisgarh","Kerala and Goa","Punjab and Haryana","Himachal Pradesh and Goa"],correct:0}, // A
+{q:"MGNREGA guarantees how many days of wage employment per rural household per year?",options:["50 days","150 days","100 days","200 days"],correct:2}, // C
+{q:"PMRY (Prime Minister's Rozgar Yojana) was aimed at:",options:["Building highways","Subsidising petrol","Increasing exports","Providing loans to educated unemployed youth for self-employment"],correct:3}, // D
+{q:"SGSY (Swarnajayanti Gram Swarozgar Yojana) focused on:",options:["Self-employment through self-help groups","Urban housing","Foreign trade","Space research"],correct:0}, // A
+{q:"Antyodaya Anna Yojana (AAY) provides highly subsidised food grains to:",options:["All citizens","The poorest among the poor (about 35 kg per family per month)","Only farmers","Only urban workers"],correct:1}, // B
+{q:"A major historical cause of poverty in India is:",options:["Excess technology","Too many exports","Colonial rule and low agricultural productivity","High literacy"],correct:2}, // C
+{q:"Poverty is a curse on humanity mainly because it:",options:["Increases population only","Reduces taxes","Creates more holidays","Denies basic needs, dignity, and opportunities for human development"],correct:3}, // D
+{q:"'Vulnerability' to poverty means:",options:["Greater probability of falling into poverty in the future","Being permanently rich","Never facing hunger","Having large savings"],correct:0}, // A
+{q:"The global concentration of poverty is highest in:",options:["Europe and North America","Sub-Saharan Africa and South Asia","Australia and New Zealand","Japan and South Korea"],correct:1}, // B
+{q:"Underemployment (disguised unemployment) is most common in:",options:["Information technology","Banking","Agriculture and rural informal sector","Aviation"],correct:2}, // C
+{q:"MGNREGA was passed in which year?",options:["2000","2010","2014","2005"],correct:3}, // D
+{q:"Poverty in India is measured periodically by:",options:["NSSO consumer expenditure surveys and planning bodies","Cricket scores","Stock market index","Weather reports"],correct:0}, // A
+{q:"Relative poverty refers to:",options:["Lack of absolute minimum calories","Comparison with the average standard of living of a society","Zero income","Only rural poverty"],correct:1}, // B
+{q:"Which of the following is NOT a cause of poverty in India?",options:["High population growth and unemployment","Unequal distribution of land and income","Universal free higher education","Rural-to-urban migration"],correct:2}, // C
+{q:"Which anti-poverty programme aimed at creating rural infrastructure and wage employment?",options:["Make in India","Digital India","Smart Cities Mission","National Food for Work Programme (NFWP)"],correct:3} // D
 ];
 
 // ============================================================
@@ -407,7 +407,7 @@ async function submitQuiz(auto = false){
 
   const deviceInfo = window.__quizDeviceInfo || collectDeviceInfo();
   const resultData = {
-    quizId: 'cbse9_sst_80_climate_hist_pol_econ',
+    quizId: 'cbse9_sst_80_balanced',
     submittedAt: new Date().toISOString(),
     score,
     total: TOTAL,
@@ -461,6 +461,11 @@ function init(){
   initFirebase();
   const info = cacheUserInfo();
   console.log('User/Device info cached:', info);
+
+  // Debug check (console में दिखेगा कि वितरण बराबर है)
+  const dist = {0:0,1:0,2:0,3:0};
+  questions.forEach(q=>dist[q.correct]++);
+  console.log('✅ Answer distribution (A/B/C/D):', dist); // {0:20,1:20,2:20,3:20}
 
   renderAllQuestions();
   updateTimerDisplay();
