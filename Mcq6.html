@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 9 SST Quiz (80 MCQs) | Climate + History Ch4 + Elections + Poverty</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif;}
+body{background:linear-gradient(145deg,#0b2b3b 0%,#1d4a5e 100%);min-height:100vh;padding:16px;}
+.quiz-container{max-width:1200px;margin:0 auto;background:#f8fafc;border-radius:32px;box-shadow:0 25px 40px -12px rgba(0,0,0,.6);padding:24px 28px 32px;}
+.header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;background:#ffffffd6;padding:12px 22px;border-radius:100px;margin-bottom:18px;}
+.title{font-weight:700;font-size:1.25rem;color:#0a2e3f;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.title span{background:#1e5f7a;color:#fff;font-size:.75rem;padding:4px 12px;border-radius:30px;font-weight:500;}
+.title .hard-badge{background:#c92a2a;color:#fff;font-size:.7rem;padding:3px 10px;border-radius:30px;font-weight:700;}
+.timer-box{background:#0b2b3b;color:#d4f0ff;padding:8px 20px;border-radius:50px;font-weight:700;font-size:1.1rem;letter-spacing:1px;}
+.stats-bar{display:flex;justify-content:space-between;align-items:center;background:#e3edf2;padding:10px 22px;border-radius:40px;margin-bottom:22px;font-weight:600;color:#0a2e3f;flex-wrap:wrap;gap:10px;}
+.score-tier{background:#1d4a5e;color:#f0f9ff;padding:4px 18px;border-radius:40px;font-weight:700;}
+.questions-wrapper{display:flex;flex-direction:column;gap:16px;}
+.q-card{background:#fff;border-radius:20px;padding:20px 24px;border:1px solid #d9e6ed;box-shadow:0 6px 14px -8px rgba(0,40,60,.18);transition:all .25s;}
+.q-card.answered{border-color:#8fc5de;background:#f5fbfe;}
+.q-text{font-size:1.05rem;font-weight:600;color:#0b2b3b;line-height:1.5;margin-bottom:14px;}
+.options-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.option{background:#f2f8fc;border-radius:50px;padding:11px 18px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .15s;font-weight:500;color:#1d3b4b;border:1.5px solid #cbdde8;font-size:.95rem;}
+.option:hover{background:#e1eff7;border-color:#5093b0;}
+.option.selected{background:#d4e9f5;border-color:#1e6f8f;box-shadow:0 0 0 2px #b3d9ec;font-weight:600;}
+.option.correct-highlight{background:#d4f0d4;border-color:#2b8a3e;color:#14532d;}
+.option.wrong-highlight{background:#ffe0e0;border-color:#c92a2a;color:#7f1d1d;}
+.option input[type="radio"]{width:18px;height:18px;accent-color:#1e6f8f;cursor:pointer;flex-shrink:0;}
+.option span{word-break:break-word;}
+.submit-row{display:flex;justify-content:center;margin-top:28px;}
+.btn-submit{background:#ff8c42;border:none;padding:16px 60px;border-radius:60px;font-weight:800;font-size:1.15rem;cursor:pointer;box-shadow:0 10px 20px -6px #b85a1a;transition:all .2s;color:#1e2c33;letter-spacing:.5px;}
+.btn-submit:hover:not(:disabled){background:#f5782e;transform:translateY(-2px);}
+.btn-submit:disabled{opacity:.45;cursor:not-allowed;}
+.result-panel{background:#e9f2f8;border-radius:24px;padding:22px 28px;margin-top:24px;display:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;border:2px solid #b8d2e2;}
+.result-panel.show{display:flex;}
+.final-score{font-size:1.7rem;font-weight:800;color:#0a2e3f;}
+.final-tier{background:#1d4a5e;color:#f0f9ff;padding:10px 26px;border-radius:60px;font-weight:700;font-size:1.2rem;}
+.sync-note{font-size:.82rem;color:#3f6070;font-weight:600;}
+.data-note{font-size:.78rem;color:#4f6e7e;margin-top:10px;text-align:center;}
+.footer{text-align:center;margin-top:18px;color:#4f6e7e;font-size:.85rem;font-weight:500;}
+@media(max-width:700px){.options-grid{grid-template-columns:1fr;}.q-text{font-size:.98rem;}.quiz-container{padding:16px;}.btn-submit{padding:14px 36px;}}
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <div class="header">
+    <div class="title">
+      📚 Class 9 SST <span>80 MCQs</span> <span class="hard-badge">Moderate–Hard</span>
+    </div>
+    <div class="timer-box">⏳ <span id="timerDisplay">40:00</span></div>
+  </div>
+
+  <div class="stats-bar">
+    <div>Answered: <span id="answeredCount">0</span>/80</div>
+    <div class="score-tier" id="tierDisplay">Tier: —</div>
+    <div>⏱️ 40 minutes</div>
+  </div>
+
+  <div class="questions-wrapper" id="questionsWrapper"></div>
+
+  <div class="submit-row">
+    <button class="btn-submit" id="submitBtn">✅ SUBMIT QUIZ</button>
+  </div>
+
+  <div class="result-panel" id="resultPanel">
+    <div class="final-score" id="finalScoreText">Score: 0/80</div>
+    <div class="final-tier" id="finalTierText">Tier: —</div>
+    <div class="sync-note" id="syncNote">💾 Saving...</div>
+  </div>
+
+  <div class="data-note">🔒 User/Device info + Quiz result stored in localStorage cache &amp; synced to Firebase Firestore (once config added).</div>
+  <div class="footer">Climate • Ch 4 Early Humans • Ch 7 Elections • Ch 3 Poverty</div>
+</div>
+
+<!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// ============================================================
+// 1. FIREBASE CONFIG — APNA CONFIG YAHAN PASTE KAREIN
+// ============================================================
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "YOUR_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+let db = null;
+let firebaseReady = false;
+
+function initFirebase(){
+  try {
+    if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_")) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.firestore();
+      firebaseReady = true;
+      console.log("✅ Firebase initialized");
+    } else {
+      console.warn("⚠️ Firebase config placeholder — saving locally only.");
+    }
+  } catch(e) {
+    console.warn("Firebase init failed:", e);
+  }
+}
+
+// ============================================================
+// 2. 80 MCQs (4 Sections × 20)
+// ============================================================
+const questions = [
+// ================= GEOGRAPHY: ATMOSPHERE AND CLIMATE (20) =================
+{q:"Which layer of the atmosphere contains almost all weather phenomena like clouds, rain, and storms?",options:["Stratosphere","Troposphere","Mesosphere","Thermosphere"],correct:1},
+{q:"The normal lapse rate of temperature in the troposphere is approximately:",options:["6.5°C per 1000 m","1°C per 100 m","10°C per 1000 m","3°C per 1000 m"],correct:0},
+{q:"Which gas forms about 78% of Earth's atmosphere by volume?",options:["Oxygen","Nitrogen","Argon","Carbon dioxide"],correct:1},
+{q:"The ozone layer that absorbs harmful ultraviolet radiation is found in the:",options:["Troposphere","Mesosphere","Stratosphere","Exosphere"],correct:2},
+{q:"Which of the following is NOT a greenhouse gas?",options:["Carbon dioxide","Methane","Nitrogen","Water vapour"],correct:2},
+{q:"Insolation refers to:",options:["Incoming solar radiation received by Earth","Outgoing terrestrial radiation","Heat from Earth's interior","Reflection of light by clouds"],correct:0},
+{q:"The proportion of incoming solar radiation reflected back to space by clouds, ice, and snow is called:",options:["Conduction","Albedo","Insolation","Radiation"],correct:1},
+{q:"Why do places near the equator receive more solar energy than polar regions?",options:["Sun rays fall vertically and cover a smaller area","Equator is closer to the sun","Polar regions have more clouds","Ocean currents bring heat to equator"],correct:0},
+{q:"Which local wind in northern India is hot and dry during summer?",options:["Loo","Mango shower","Kal Baisakhi","Norwester"],correct:0},
+{q:"The deflection of winds due to Earth's rotation is explained by:",options:["Ferrel's Law","Boyle's Law","Dalton's Law","Pascal's Law"],correct:0},
+{q:"Trade winds blow from the:",options:["Subtropical high-pressure belt towards the equatorial low-pressure belt","Polar high to subpolar low","Equator to poles","Poles to equator only"],correct:0},
+{q:"Relative humidity is the ratio of:",options:["Actual water vapour in air to the maximum water vapour air can hold at that temperature","Weight of air to volume of air","Rainfall to evaporation","Pressure to temperature"],correct:0},
+{q:"Which type of rainfall is caused when moist air is forced to rise over mountain ranges?",options:["Convectional rainfall","Orographic rainfall","Cyclonic rainfall","Frontal rainfall"],correct:1},
+{q:"Mawsynram and Cherrapunji in Meghalaya receive very heavy rainfall mainly due to:",options:["Convectional rainfall over plains","Orographic rainfall from Bay of Bengal branch of monsoon","Cyclonic rainfall from Arabian Sea","Western disturbances"],correct:1},
+{q:"In a tropical cyclone, the calm central region with light winds and clear skies is called:",options:["Eye wall","Eye","Spiral band","Trough"],correct:1},
+{q:"Tropical cyclones typically form over oceans when sea surface temperature is above:",options:["20°C","27°C","15°C","35°C"],correct:1},
+{q:"The southwest monsoon in India is influenced by the heating of the:",options:["Himalayas only","Tibetan Plateau","Deccan Plateau","Thar Desert only"],correct:1},
+{q:"Which phenomenon is associated with the retreating monsoon season in India?",options:["Western disturbances","Tamil Nadu coast receiving rainfall from northeast monsoon","Loo blowing in north India","Kal Baisakhi in Bengal"],correct:1},
+{q:"El Niño refers to:",options:["Abnormal warming of surface waters in the eastern tropical Pacific Ocean","Cooling of the Atlantic Ocean","Increase in Arctic ice","Sudden monsoon withdrawal"],correct:0},
+{q:"Assertion (A): Weather refers to the state of the atmosphere at a particular place and time. Reason (R): Climate is the average weather condition of a place over a long period (30 years).",options:["Both true, R explains A","Both true, R does not explain A","A true, R false","A false, R true"],correct:1},
+
+// ================= HISTORY CH 4: EARLY HUMANS & BEGINNING OF CIVILISATION (20) =================
+{q:"Which period is associated with the earliest evidence of humans using fire and living in caves?",options:["Mesolithic Age","Paleolithic Age","Neolithic Age","Chalcolithic Age"],correct:1},
+{q:"The tiny stone tools called microliths are characteristic of which age?",options:["Paleolithic Age","Mesolithic Age","Neolithic Age","Iron Age"],correct:1},
+{q:"Bhimbetka rock shelters, famous for prehistoric cave paintings, are located in:",options:["Maharashtra","Madhya Pradesh","Karnataka","Rajasthan"],correct:1},
+{q:"Mehrgarh, one of the earliest Neolithic settlements in the Indian subcontinent, is located in:",options:["Punjab (India)","Baluchistan (Pakistan)","Kashmir","Gujarat"],correct:1},
+{q:"The transition from hunting-gathering to agriculture and settled life is called:",options:["Urban Revolution","Neolithic Revolution","Industrial Revolution","Green Revolution"],correct:1},
+{q:"Catalhoyuk, a famous Neolithic site with mud-brick houses entered from the roof, is located in:",options:["Egypt","Turkey","Iraq","Iran"],correct:1},
+{q:"The Chalcolithic Age is also known as:",options:["Stone Age","Copper-Stone Age","Bronze Age","Iron Age"],correct:1},
+{q:"Kurnool caves in Andhra Pradesh provide important evidence of:",options:["Agriculture","Use of fire by early humans","Writing","Iron smelting"],correct:1},
+{q:"Burzahom in Kashmir is known for:",options:["Rock paintings","Pit-houses and burial of dogs with humans","Iron tools","Brick temples"],correct:1},
+{q:"Which of the following was the main reason early humans were nomadic?",options:["They preferred travelling","Resources like plants and animals got exhausted","They had no fire","They lived in cities"],correct:1},
+{q:"The earliest domesticated plants in Mehrgarh were:",options:["Rice and maize","Wheat and barley","Cotton and tea","Millets and jute"],correct:1},
+{q:"Which of the following is a Paleolithic site in Karnataka?",options:["Mehrgarh","Hunsgi","Burzahom","Inamgaon"],correct:1},
+{q:"Ostrich eggshell beads have been found at Patne in:",options:["Rajasthan","Maharashtra","Kerala","Odisha"],correct:1},
+{q:"Pottery on a potter's wheel became common during which period?",options:["Paleolithic Age","Neolithic Age","Mesolithic Age","Iron Age"],correct:1},
+{q:"Which of the following best describes a 'hunter-gatherer' society?",options:["They grew crops and reared animals","They depended on hunting animals and collecting wild plants","They traded metals","They built temples"],correct:1},
+{q:"Evidence of social differences (rich vs poor graves) first appears in:",options:["Paleolithic caves","Neolithic/Chalcolithic burials with grave goods","Bhimbetka paintings","Harappan seals"],correct:1},
+{q:"Which tool type is most associated with the Paleolithic Age?",options:["Microliths","Choppers and handaxes","Iron sickles","Bronze ploughs"],correct:1},
+{q:"The Fertile Crescent, where agriculture began around 9000–7000 BCE, is located in:",options:["South America","West Asia","East Asia","Africa"],correct:1},
+{q:"Which of the following is true about Neolithic stone tools compared to Paleolithic tools?",options:["They were only chipped","They were ground and polished","They were made of iron","They were not used for farming"],correct:1},
+{q:"The beginning of civilisation is closely linked to which development?",options:["Use of fire only","Agriculture, settled villages, surplus, and trade","Hunting only","Nomadism"],correct:1},
+
+// ================= POLITICAL SCIENCE CH 7: ELECTIONS (20) =================
+{q:"The minimum age for a citizen to vote in India is:",options:["21 years","18 years","16 years","25 years"],correct:1},
+{q:"Elections to the Lok Sabha and State Legislative Assemblies in India are conducted by:",options:["The President","Election Commission of India","Supreme Court","Parliament"],correct:1},
+{q:"The total number of Lok Sabha constituencies in India is currently:",options:["500","543","552","545"],correct:1},
+{q:"Reserved constituencies in India are meant for:",options:["Women only","Scheduled Castes and Scheduled Tribes","Minorities","Senior citizens"],correct:1},
+{q:"The Model Code of Conduct (MCC) comes into force:",options:["After polling is over","From the announcement of election schedule till completion of polls","Only on polling day","During counting only"],correct:1},
+{q:"A candidate's security deposit is forfeited if he/she gets less than:",options:["1/10th of valid votes","1/6th of total valid votes polled in the constituency","1/4th of votes","1/2 of votes"],correct:1},
+{q:"VVPAT stands for:",options:["Voter Verifiable Paper Audit Trail","Voting Verification Public Audit Tool","Voter Verified Polling Audit Tab","Verified Voting Paper Audit Test"],correct:0},
+{q:"The Chief Election Commissioner of India is appointed by:",options:["Prime Minister","President of India","Parliament","Chief Justice"],correct:1},
+{q:"Election symbols to political parties and candidates are allotted by:",options:["The President","Election Commission of India","Parliament","State Government"],correct:1},
+{q:"Universal Adult Franchise means:",options:["Only educated people can vote","All citizens aged 18+ can vote regardless of caste, religion, gender, or wealth","Only men can vote","Only property owners can vote"],correct:1},
+{q:"Rigging in elections refers to:",options:["Fair voting","Fraudulent practices like stuffing ballot boxes and manipulating votes","Counting of votes","Announcement of results"],correct:1},
+{q:"What is an electoral constituency?",options:["A political party office","An area whose voters elect one representative","A type of ballot paper","A government department"],correct:1},
+{q:"An election petition challenging the validity of an election can be filed in:",options:["District Court","High Court / Supreme Court","Election Commission only","Parliament only"],correct:1},
+{q:"The minimum age to contest a Lok Sabha election in India is:",options:["18 years","25 years","21 years","30 years"],correct:1},
+{q:"Booth capturing and impersonation are examples of:",options:["Free and fair elections","Electoral malpractice","Model Code of Conduct","Universal franchise"],correct:1},
+{q:"Why are elections considered essential in a democracy?",options:["They allow citizens to choose leaders and hold them accountable","They increase taxes","They replace the judiciary","They end political parties"],correct:0},
+{q:"The election campaign period officially ends:",options:["On polling day morning","48 hours before polling concludes","One week before polling","After counting"],correct:1},
+{q:"Which body can recognise or derecognise political parties in India?",options:["Parliament","Election Commission of India","Supreme Court","Ministry of Home Affairs"],correct:1},
+{q:"The Anti-Defection Law aims to prevent:",options:["Voters from changing addresses","Elected representatives from changing parties for money or power","Candidates from campaigning","Parties from holding rallies"],correct:1},
+{q:"Which of the following is a feature of free and fair elections in India?",options:["Secret ballot and independent Election Commission","Open booth capturing","Only one candidate allowed","Voting by show of hands only"],correct:0},
+
+// ================= ECONOMICS CH 3: POVERTY AS A CHALLENGE (20) =================
+{q:"The calorie requirement per person per day in rural areas for defining poverty line in India is:",options:["2100 calories","2400 calories","2800 calories","1800 calories"],correct:1},
+{q:"The calorie requirement per person per day in urban areas is:",options:["2400 calories","2100 calories","2000 calories","2500 calories"],correct:1},
+{q:"In India, poverty line is estimated on the basis of:",options:["Income and consumption levels / expenditure","Only education level","Only house size","Only population"],correct:0},
+{q:"The World Bank's international poverty line (updated) is:",options:["$1.00 per day","$2.15 per person per day (PPP)","$5.00 per day","$10.00 per day"],correct:1},
+{q:"Which social group is most vulnerable to poverty in India?",options:["Urban service workers","Scheduled Castes and Scheduled Tribes households","Industrialists","Government officers"],correct:1},
+{q:"Which of the following states traditionally had high poverty ratios?",options:["Kerala and Goa","Odisha, Bihar, and Chhattisgarh","Punjab and Haryana","Himachal Pradesh and Goa"],correct:1},
+{q:"MGNREGA guarantees how many days of wage employment per rural household per year?",options:["50 days","100 days","150 days","200 days"],correct:1},
+{q:"PMRY (Prime Minister's Rozgar Yojana) was aimed at:",options:["Providing loans to educated unemployed youth for self-employment","Building highways","Subsidising petrol","Increasing exports"],correct:0},
+{q:"SGSY (Swarnajayanti Gram Swarozgar Yojana) focused on:",options:["Self-employment through self-help groups","Urban housing","Foreign trade","Space research"],correct:0},
+{q:"Antyodaya Anna Yojana (AAY) provides highly subsidised food grains to:",options:["All citizens","The poorest among the poor (about 35 kg per family per month)","Only farmers","Only urban workers"],correct:1},
+{q:"A major historical cause of poverty in India is:",options:["Colonial rule and low agricultural productivity","Excess technology","Too many exports","High literacy"],correct:0},
+{q:"Poverty is a curse on humanity mainly because it:",options:["Denies basic needs, dignity, and opportunities for human development","Increases population only","Reduces taxes","Creates more holidays"],correct:0},
+{q:"'Vulnerability' to poverty means:",options:["Being permanently rich","Greater probability of falling into poverty in the future","Never facing hunger","Having large savings"],correct:1},
+{q:"The global concentration of poverty is highest in:",options:["Europe and North America","Sub-Saharan Africa and South Asia","Australia and New Zealand","Japan and South Korea"],correct:1},
+{q:"Underemployment (disguised unemployment) is most common in:",options:["Information technology","Agriculture and rural informal sector","Banking","Aviation"],correct:1},
+{q:"MGNREGA was passed in which year?",options:["2000","2005","2010","2014"],correct:1},
+{q:"Poverty in India is measured periodically by:",options:["NSSO consumer expenditure surveys and planning bodies","Cricket scores","Stock market index","Weather reports"],correct:0},
+{q:"Relative poverty refers to:",options:["Lack of absolute minimum calories","Comparison with the average standard of living of a society","Zero income","Only rural poverty"],correct:1},
+{q:"Which of the following is NOT a cause of poverty in India?",options:["High population growth and unemployment","Unequal distribution of land and income","Rural-to-urban migration","Universal free higher education"],correct:3},
+{q:"Which anti-poverty programme aimed at creating rural infrastructure and wage employment?",options:["National Food for Work Programme (NFWP)","Make in India","Digital India","Smart Cities Mission"],correct:0}
+];
+
+// ============================================================
+// 3. STATE
+// ============================================================
+const TOTAL = questions.length; // 80
+let selectedAnswers = new Array(TOTAL).fill(null);
+let quizSubmitted = false;
+let timeLeft = 40 * 60;
+let timerInterval = null;
+
+const questionsWrapper = document.getElementById('questionsWrapper');
+const submitBtn = document.getElementById('submitBtn');
+const timerDisplay = document.getElementById('timerDisplay');
+const answeredCountEl = document.getElementById('answeredCount');
+const tierDisplay = document.getElementById('tierDisplay');
+const resultPanel = document.getElementById('resultPanel');
+const finalScoreText = document.getElementById('finalScoreText');
+const finalTierText = document.getElementById('finalTierText');
+const syncNote = document.getElementById('syncNote');
+
+// ============================================================
+// 4. USER / DEVICE INFO + CACHE
+// ============================================================
+function collectDeviceInfo(){
+  const nav = window.navigator, scr = window.screen;
+  return {
+    timestamp: new Date().toISOString(),
+    userAgent: nav.userAgent,
+    platform: nav.platform,
+    language: nav.language,
+    languages: nav.languages ? [...nav.languages] : [],
+    vendor: nav.vendor,
+    hardwareConcurrency: nav.hardwareConcurrency || 'unknown',
+    deviceMemory: nav.deviceMemory || 'unknown',
+    maxTouchPoints: nav.maxTouchPoints || 0,
+    screen: {
+      width: scr.width, height: scr.height,
+      colorDepth: scr.colorDepth, pixelDepth: scr.pixelDepth,
+      availWidth: scr.availWidth, availHeight: scr.availHeight
+    },
+    windowSize: {
+      innerWidth: window.innerWidth,
+      innerHeight: window.innerHeight,
+      devicePixelRatio: window.devicePixelRatio
+    },
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    timezoneOffset: new Date().getTimezoneOffset(),
+    cookieEnabled: nav.cookieEnabled,
+    online: nav.onLine,
+    doNotTrack: nav.doNotTrack || 'unspecified',
+    referrer: document.referrer || 'direct',
+    pageURL: window.location.href,
+    localStorageAvailable: (()=>{ try{ localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; }catch(e){ return false; } })(),
+    connection: (nav.connection && nav.connection.effectiveType)
+      ? { effectiveType: nav.connection.effectiveType, downlink: nav.connection.downlink, rtt: nav.connection.rtt }
+      : 'unknown'
+  };
+}
+
+function cacheUserInfo(){
+  const info = collectDeviceInfo();
+  try {
+    localStorage.setItem('cbse9_sst80_quiz_user_info', JSON.stringify(info));
+    window.__quizDeviceInfo = info;
+  } catch(e){}
+  return info;
+}
+
+// ============================================================
+// 5. TIER / SCORE
+// ============================================================
+function getTier(score){
+  const pct = (score / TOTAL) * 100;
+  if (pct >= 90) return '🏆 Platinum';
+  if (pct >= 75) return '🥇 Gold';
+  if (pct >= 60) return '🥈 Silver';
+  if (pct >= 40) return '🥉 Bronze';
+  return '🌱 Beginner';
+}
+function computeScore(){
+  let c = 0;
+  for (let i = 0; i < TOTAL; i++){
+    if (selectedAnswers[i] !== null && selectedAnswers[i] === questions[i].correct) c++;
+  }
+  return c;
+}
+function updateTierDisplay(){
+  if (quizSubmitted) return;
+  tierDisplay.textContent = `Tier: ${getTier(computeScore())}`;
+}
+function updateAnsweredCount(){
+  answeredCountEl.textContent = selectedAnswers.filter(x => x !== null).length;
+}
+
+// ============================================================
+// 6. RENDER ALL QUESTIONS
+// ============================================================
+function renderAllQuestions(){
+  let html = '';
+  questions.forEach((q, idx) => {
+    let optsHtml = '';
+    q.options.forEach((opt, optIdx) => {
+      optsHtml += `
+        <label class="option" data-q="${idx}" data-opt="${optIdx}">
+          <input type="radio" name="q${idx}" value="${optIdx}">
+          <span>${opt}</span>
+        </label>`;
+    });
+    html += `
+      <div class="q-card" id="qcard-${idx}">
+        <div class="q-text">${idx + 1}. ${q.q}</div>
+        <div class="options-grid" id="opts-${idx}">${optsHtml}</div>
+      </div>`;
+  });
+  questionsWrapper.innerHTML = html;
+
+  questionsWrapper.addEventListener('click', (e) => {
+    if (quizSubmitted) return;
+    const label = e.target.closest('.option');
+    if (!label) return;
+    const qIdx = parseInt(label.dataset.q);
+    const optIdx = parseInt(label.dataset.opt);
+    const radio = label.querySelector('input[type="radio"]');
+    if (radio) radio.checked = true;
+    selectOption(qIdx, optIdx);
+  });
+
+  questionsWrapper.addEventListener('change', (e) => {
+    if (quizSubmitted) return;
+    if (e.target.matches('input[type="radio"]')) {
+      const label = e.target.closest('.option');
+      if (!label) return;
+      selectOption(parseInt(label.dataset.q), parseInt(label.dataset.opt));
+    }
+  });
+}
+
+function selectOption(qIdx, optIdx){
+  if (quizSubmitted) return;
+  selectedAnswers[qIdx] = optIdx;
+  const card = document.getElementById(`opts-${qIdx}`);
+  if (card){
+    card.querySelectorAll('.option').forEach(l => l.classList.remove('selected'));
+    const sel = card.querySelector(`.option[data-opt="${optIdx}"]`);
+    if (sel) sel.classList.add('selected');
+  }
+  document.getElementById(`qcard-${qIdx}`).classList.add('answered');
+  updateAnsweredCount();
+  updateTierDisplay();
+}
+
+// ============================================================
+// 7. TIMER
+// ============================================================
+function startTimer(){
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (quizSubmitted) { clearInterval(timerInterval); return; }
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0){
+      clearInterval(timerInterval);
+      timeLeft = 0;
+      updateTimerDisplay();
+      if (!quizSubmitted) submitQuiz(true);
+    }
+  }, 1000);
+}
+function updateTimerDisplay(){
+  const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+  timerDisplay.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+
+// ============================================================
+// 8. SUBMIT + HIGHLIGHT + FIREBASE
+// ============================================================
+async function submitQuiz(auto = false){
+  if (quizSubmitted) return;
+  quizSubmitted = true;
+  if (timerInterval) clearInterval(timerInterval);
+
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+  submitBtn.disabled = true;
+  submitBtn.textContent = '✅ SUBMITTED';
+
+  questions.forEach((q, idx) => {
+    const card = document.getElementById(`opts-${idx}`);
+    if (!card) return;
+    const selected = selectedAnswers[idx];
+    card.querySelectorAll('.option').forEach(label => {
+      const optIdx = parseInt(label.dataset.opt);
+      label.classList.remove('selected');
+      if (optIdx === q.correct) label.classList.add('correct-highlight');
+      if (selected !== null && optIdx === selected && selected !== q.correct) {
+        label.classList.add('wrong-highlight');
+      }
+    });
+  });
+
+  const score = computeScore();
+  const tier = getTier(score);
+  finalScoreText.textContent = `Score: ${score}/${TOTAL}`;
+  finalTierText.textContent = `Tier: ${tier}`;
+  resultPanel.classList.add('show');
+  tierDisplay.textContent = `Tier: ${tier}`;
+
+  const deviceInfo = window.__quizDeviceInfo || collectDeviceInfo();
+  const resultData = {
+    quizId: 'cbse9_sst_80_climate_hist_pol_econ',
+    submittedAt: new Date().toISOString(),
+    score,
+    total: TOTAL,
+    percentage: ((score / TOTAL) * 100).toFixed(2),
+    tier,
+    autoSubmitted: auto,
+    answers: selectedAnswers,
+    sectionBreakdown: {
+      geography_climate_0_19: scoreInRange(0, 19),
+      history_ch4_20_39: scoreInRange(20, 39),
+      political_ch7_elections_40_59: scoreInRange(40, 59),
+      economics_ch3_poverty_60_79: scoreInRange(60, 79)
+    },
+    deviceInfo
+  };
+
+  try {
+    localStorage.setItem('cbse9_sst80_quiz_result', JSON.stringify(resultData));
+    window.__quizResult = resultData;
+  } catch(e){}
+
+  if (firebaseReady && db){
+    try {
+      syncNote.textContent = '☁️ Syncing to Firebase...';
+      await db.collection('quiz_attempts').add(resultData);
+      syncNote.textContent = '✅ Synced to Firebase & saved locally';
+    } catch(err){
+      console.error('Firebase error:', err);
+      syncNote.textContent = '⚠️ Firebase sync failed — saved locally';
+    }
+  } else {
+    syncNote.textContent = '💾 Saved locally (Firebase config needed for cloud sync)';
+  }
+
+  if (auto) alert("⏰ Time is up! Quiz submitted automatically.");
+  resultPanel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function scoreInRange(start, end){
+  let c = 0;
+  for (let i = start; i <= end; i++){
+    if (selectedAnswers[i] !== null && selectedAnswers[i] === questions[i].correct) c++;
+  }
+  return c;
+}
+
+// ============================================================
+// 9. INIT
+// ============================================================
+function init(){
+  initFirebase();
+  const info = cacheUserInfo();
+  console.log('User/Device info cached:', info);
+
+  renderAllQuestions();
+  updateTimerDisplay();
+  updateAnsweredCount();
+  tierDisplay.textContent = `Tier: ${getTier(0)}`;
+  resultPanel.classList.remove('show');
+  submitBtn.disabled = false;
+  startTimer();
+}
+
+submitBtn.addEventListener('click', () => submitQuiz(false));
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
